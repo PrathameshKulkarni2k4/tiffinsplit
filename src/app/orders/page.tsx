@@ -6,6 +6,7 @@ import { money, prettyDate, prettyMonth } from "@/lib/format";
 import MonthPicker from "@/components/MonthPicker";
 import ConfirmButton from "@/components/ConfirmButton";
 import { deleteOrder } from "./actions";
+import { portionLabel, portionVariant } from "@/lib/portion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -29,19 +30,7 @@ const DELETE_CLASS =
   "border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive";
 
 function Portion({ order }: { order: { tiffin_type: string; full_qty: number | null; half_qty: number | null } }) {
-  // A mixed order says what was in it. "mixed" alone would be true and useless -
-  // the question anyone asks about it is "how many of each".
-  if (order.tiffin_type === "mixed") {
-    const parts: string[] = [];
-    if (order.full_qty) parts.push(`${order.full_qty} full`);
-    if (order.half_qty) parts.push(`${order.half_qty} half`);
-    return <Badge variant="secondary">{parts.join(" + ") || "mixed"}</Badge>;
-  }
-  return (
-    <Badge variant={order.tiffin_type === "half" ? "warn" : "secondary"}>
-      {order.tiffin_type}
-    </Badge>
-  );
+  return <Badge variant={portionVariant(order.tiffin_type)}>{portionLabel(order)}</Badge>;
 }
 
 export default async function OrdersPage({ searchParams }: { searchParams?: SearchParams }) {
