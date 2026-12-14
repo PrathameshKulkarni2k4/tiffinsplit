@@ -11,6 +11,7 @@ import { perPerson, grandTotal } from "@/lib/aggregate";
 import { money, prettyMonth, prettyDate } from "@/lib/format";
 import MonthPicker from "@/components/MonthPicker";
 import { Button } from "@/components/ui/button";
+import { portionLabel, portionVariant } from "@/lib/portion";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import {
@@ -161,8 +162,8 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
                   <TableCell>{prettyDate(o.order_date)}</TableCell>
                   <TableCell>{o.messes?.name ?? "—"}</TableCell>
                   <TableCell>
-                    <Badge variant={o.tiffin_type === "half" ? "warn" : "secondary"}>
-                      {o.tiffin_type}
+                    <Badge variant={portionVariant(o.tiffin_type)}>
+                      {portionLabel(o)}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right font-semibold tabular-nums">

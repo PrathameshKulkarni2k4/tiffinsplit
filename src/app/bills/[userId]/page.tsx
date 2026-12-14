@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getMonthOrders, getMembers, nameMap, currentMonthLabel } from "@/lib/data";
 import { money, prettyDate, prettyMonth } from "@/lib/format";
+import { portionLabel, portionVariant } from "@/lib/portion";
 import MonthPicker from "@/components/MonthPicker";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -39,8 +40,6 @@ export default async function PersonBillPage({
     .filter((r): r is { order: (typeof orders)[number]; amount: number } => r !== null);
 
   const total = Math.round(rows.reduce((s, r) => s + r.amount, 0) * 100) / 100;
-
-  const portionVariant = (t: string) => (t === "half" ? "warn" : "secondary");
 
   return (
     <>
@@ -91,7 +90,7 @@ export default async function PersonBillPage({
                       <TableCell>{order.messes?.name ?? "—"}</TableCell>
                       <TableCell>
                         <Badge variant={portionVariant(order.tiffin_type)}>
-                          {order.tiffin_type}
+                          {portionLabel(order)}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right font-semibold tabular-nums">
@@ -123,7 +122,7 @@ export default async function PersonBillPage({
                       {prettyDate(order.order_date)}
                     </span>
                     <Badge variant={portionVariant(order.tiffin_type)}>
-                      {order.tiffin_type}
+                      {portionLabel(order)}
                     </Badge>
                     <span className="fig font-semibold">{money(amount)}</span>
                   </div>
