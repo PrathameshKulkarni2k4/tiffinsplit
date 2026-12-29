@@ -60,10 +60,10 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1>Dashboard</h1>
-          <p className="mb-5 text-muted-foreground">{prettyMonth(month)}</p>
+          <p className="text-muted-foreground">{prettyMonth(month)}</p>
         </div>
         <div className="flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:items-center">
           <MonthPicker month={month} />

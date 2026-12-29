@@ -43,10 +43,10 @@ export default async function PersonBillPage({
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1>{names[person.id]}</h1>
-          <p className="mb-5 text-muted-foreground">
+          <p className="text-muted-foreground">
             {prettyMonth(month)} · what they owe, order by order
           </p>
         </div>

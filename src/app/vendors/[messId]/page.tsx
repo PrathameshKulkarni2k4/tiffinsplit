@@ -63,10 +63,10 @@ export default async function MessTiffinsPage({
         Messes owed
       </Link>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1>{mess.name}</h1>
-          <p className="mb-5 text-muted-foreground">
+          <p className="text-muted-foreground">
             {prettyMonth(month)} · tiffins ordered, day by day
           </p>
         </div>
