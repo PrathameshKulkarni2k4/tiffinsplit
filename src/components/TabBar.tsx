@@ -128,7 +128,7 @@ export default function TabBar() {
         setDrag(false);
         setUnder(-1);
       }}
-      className="chrome-glass fixed inset-x-0 bottom-0 z-20 flex touch-none select-none border-t px-1.5 pt-1 md:hidden"
+      className="chrome-glass fixed inset-x-3 bottom-3 z-20 flex touch-none select-none rounded-2xl border px-1.5 pt-1 shadow-lift md:hidden"
       style={{ paddingBottom: "calc(4px + env(safe-area-inset-bottom, 0px))" }}
     >
       {lens && (

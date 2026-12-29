@@ -33,7 +33,7 @@ const TableHeader = React.forwardRef<
     // scroll container is exactly what stops position:sticky from working -
     // so sticky there would cost the horizontal scroll for nothing.
     className={cn(
-      "[&_tr]:border-b md:sticky md:top-14 md:z-10 md:bg-card",
+      "[&_tr]:border-b md:sticky md:top-16 md:z-10 md:bg-card",
       className,
     )}
     {...props}
