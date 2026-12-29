@@ -28,7 +28,7 @@ export default function TabBar() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-20 flex border-t bg-card px-1.5 pt-1 md:hidden"
+      className="chrome-glass fixed inset-x-0 bottom-0 z-20 flex border-t px-1.5 pt-1 md:hidden"
       style={{ paddingBottom: "calc(4px + env(safe-area-inset-bottom, 0px))" }}
     >
       {TABS.map(({ href, label, Icon }) => {

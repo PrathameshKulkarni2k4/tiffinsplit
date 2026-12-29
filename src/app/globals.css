@@ -409,3 +409,24 @@ h2 {
 [data-density="compact"] th {
   height: 2rem;
 }
+
+/* ------------------------------------------------------------------
+   Chrome glass.
+
+   The one place a translucent surface earns its keep: the app bar and the tab
+   bar, because content scrolls underneath them. It is glass on the chrome, not
+   on the data - an amount is never read through a blur.
+
+   The fallback is the solid card colour, for browsers without backdrop-filter.
+   ------------------------------------------------------------------ */
+.chrome-glass {
+  background: hsl(var(--ui-card) / 0.82);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .chrome-glass {
+    background: hsl(var(--ui-card));
+  }
+}
