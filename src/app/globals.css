@@ -387,3 +387,25 @@ h2 {
     margin: 14mm;
   }
 }
+
+/* ------------------------------------------------------------------
+   Compact density.
+
+   Toggled from the header and remembered per browser. Only the table rows
+   change - cell padding and header height. Everything else keeps its rhythm,
+   so the screen still reads as the same app, just with more rows on it.
+   ------------------------------------------------------------------ */
+.density-icon-comfortable { display: block; }
+.density-icon-compact { display: none; }
+
+[data-density="compact"] .density-icon-comfortable { display: none; }
+[data-density="compact"] .density-icon-compact { display: block; }
+
+[data-density="compact"] td {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+[data-density="compact"] th {
+  height: 2rem;
+}

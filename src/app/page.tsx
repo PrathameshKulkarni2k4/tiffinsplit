@@ -79,7 +79,7 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
       <div className="lg:mt-7 lg:grid lg:grid-cols-2 lg:gap-x-5">
         <section>
           <h2 className="lg:mt-0">Everyone this month</h2>
-          <Card className="overflow-hidden">
+          <Card className="overflow-hidden md:overflow-clip">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -106,7 +106,7 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
 
         <section>
           <h2>Month by month</h2>
-          <Card className="overflow-hidden">
+          <Card className="overflow-hidden md:overflow-clip">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -143,7 +143,7 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
           </p>
         </Card>
       ) : (
-        <Card className="overflow-hidden">
+        <Card className="overflow-hidden md:overflow-clip">
           <Table>
             <TableHeader>
               <TableRow>

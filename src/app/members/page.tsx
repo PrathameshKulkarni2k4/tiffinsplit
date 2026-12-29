@@ -45,7 +45,7 @@ export default async function MembersPage() {
       ) : (
         <>
           {/* Desktop: table */}
-          <Card className="hidden overflow-hidden md:block">
+          <Card className="hidden overflow-hidden md:block md:overflow-clip">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -114,7 +114,7 @@ export default async function MembersPage() {
       <h2>Active members ({active.length})</h2>
 
       {/* Desktop: table */}
-      <Card className="hidden overflow-hidden md:block">
+      <Card className="hidden overflow-hidden md:block md:overflow-clip">
         <Table>
           <TableHeader>
             <TableRow>

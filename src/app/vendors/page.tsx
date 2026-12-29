@@ -58,7 +58,7 @@ export default async function VendorsPage({ searchParams }: { searchParams?: Sea
           }
         />
       ) : (
-        <Card className="overflow-hidden">
+        <Card className="overflow-hidden md:overflow-clip">
           <Table>
             <TableHeader>
               <TableRow>

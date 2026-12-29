@@ -3,6 +3,7 @@ import { getProfile } from "@/lib/auth";
 import TabBar from "@/components/TabBar";
 import NavLinks from "@/components/NavLinks";
 import ThemeToggle from "@/components/ThemeToggle";
+import DensityToggle from "@/components/DensityToggle";
 
 export default async function Nav() {
   const profile = await getProfile();
@@ -14,7 +15,7 @@ export default async function Nav() {
 
   return (
     <>
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b bg-card px-[18px] py-1.5">
+      <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-3 border-b bg-card px-[18px]">
         <Link
           href="/"
           className="inline-block py-2 text-[1.1rem] font-bold tracking-tight text-foreground hover:no-underline"
@@ -23,6 +24,7 @@ export default async function Nav() {
         </Link>
         <div className="flex items-center gap-1">
           <NavLinks isAdmin={isAdmin} />
+          <DensityToggle />
           <ThemeToggle />
           <form action="/auth/signout" method="post">
             <button
