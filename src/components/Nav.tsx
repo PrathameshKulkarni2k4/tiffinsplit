@@ -3,7 +3,6 @@ import { getProfile } from "@/lib/auth";
 import TabBar from "@/components/TabBar";
 import NavLinks from "@/components/NavLinks";
 import ThemeToggle from "@/components/ThemeToggle";
-import DensityToggle from "@/components/DensityToggle";
 
 export default async function Nav() {
   const profile = await getProfile();
@@ -24,7 +23,6 @@ export default async function Nav() {
         </Link>
         <div className="flex items-center gap-1">
           <NavLinks isAdmin={isAdmin} />
-          <DensityToggle />
           <ThemeToggle />
           <form action="/auth/signout" method="post">
             <button

@@ -10,6 +10,7 @@ import {
 import { perPerson, grandTotal } from "@/lib/aggregate";
 import { money, prettyMonth, prettyDate } from "@/lib/format";
 import MonthPicker from "@/components/MonthPicker";
+import DensityToggle from "@/components/DensityToggle";
 import { Button } from "@/components/ui/button";
 import { portionLabel, portionVariant } from "@/lib/portion";
 import { Badge } from "@/components/ui/badge";
@@ -172,6 +173,14 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
           </Table>
         </Card>
       )}
+
+      {/* Display preferences live here rather than in the header: on a phone the
+          header was logo + three buttons + Sign out, and this is a setting, not
+          something you touch daily. */}
+      <div className="mt-7 flex items-center gap-3 border-t pt-4 text-sm text-muted-foreground">
+        <span>Table density</span>
+        <DensityToggle />
+      </div>
     </>
   );
 }
