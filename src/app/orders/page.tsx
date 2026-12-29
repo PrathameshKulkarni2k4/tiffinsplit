@@ -89,7 +89,7 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
         <label htmlFor="orders-search" className="mb-1.5 block text-sm font-semibold">
           Search
         </label>
-        <div className="flex items-center gap-2 rounded-md border border-input bg-card px-3 shadow-card transition-colors focus-within:ring-2 focus-within:ring-ring sm:max-w-[320px]">
+        <div className="flex items-center gap-2 rounded-xl border border-input bg-card px-3 shadow-card transition-colors focus-within:ring-2 focus-within:ring-ring sm:max-w-[320px]">
           <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <input
             id="orders-search"

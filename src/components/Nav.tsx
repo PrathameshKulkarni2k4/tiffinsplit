@@ -27,7 +27,7 @@ export default async function Nav() {
           <form action="/auth/signout" method="post">
             <button
               type="submit"
-              className="inline-block cursor-pointer rounded-lg border-0 bg-transparent px-2.5 py-2 font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+              className="inline-block cursor-pointer rounded-xl border-0 bg-transparent px-2.5 py-2 font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
             >
               Sign out
             </button>

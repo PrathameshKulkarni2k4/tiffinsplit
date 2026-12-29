@@ -35,7 +35,7 @@ export default function DensityToggle({ className = "" }: { className?: string }
       // Generic on purpose: it names the control, not a state React cannot see.
       aria-label="Switch between comfortable and compact rows"
       title="Switch between comfortable and compact rows"
-      className={`grid h-9 w-9 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground ${className}`}
+      className={`grid h-9 w-9 cursor-pointer place-items-center rounded-xl border-0 bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground ${className}`}
     >
       <Rows3 className="density-icon-comfortable h-[18px] w-[18px]" aria-hidden="true" />
       <Rows2 className="density-icon-compact h-[18px] w-[18px]" aria-hidden="true" />

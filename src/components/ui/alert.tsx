@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-const alertVariants = cva("relative w-full rounded-xl border px-4 py-3 text-sm", {
+const alertVariants = cva("relative w-full rounded-2xl border px-4 py-3 text-sm", {
   variants: {
     variant: {
       default: "bg-card text-card-foreground",

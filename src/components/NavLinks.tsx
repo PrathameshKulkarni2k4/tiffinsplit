@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
  * "current page" instead of reading five identical links.
  */
 const ITEM =
-  "inline-block rounded-lg px-2.5 py-2 text-[0.95rem] font-medium transition-colors hover:no-underline";
+  "inline-block rounded-xl px-2.5 py-2 text-[0.95rem] font-medium transition-colors hover:no-underline";
 
 export default function NavLinks({ isAdmin }: { isAdmin: boolean }) {
   const pathname = usePathname();

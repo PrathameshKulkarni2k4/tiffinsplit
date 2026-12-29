@@ -72,7 +72,7 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
           <Link
             key={l.href}
             href={`${l.href}?month=${month}`}
-            className="rounded-xl border bg-card px-4 py-3 text-foreground no-underline shadow-card transition-colors hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
+            className="rounded-2xl border bg-card px-4 py-3 text-foreground no-underline shadow-card transition-colors hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
           >
             <span className="block font-semibold">{l.label}</span>
             <span className="mt-0.5 block text-sm text-muted-foreground">{l.hint}</span>

@@ -36,7 +36,7 @@ function summaryLines(orders: PlannedOrder[]) {
 
 const LABEL = "mb-2 mt-4 text-[0.82rem] font-bold uppercase tracking-wide text-muted-foreground";
 const SELECT =
-  "min-h-[44px] rounded-md border border-input bg-card px-2.5 py-2 text-sm font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-0";
+  "min-h-[44px] rounded-xl border border-input bg-card px-2.5 py-2 text-sm font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-0";
 
 export default function TodayForm({
   messes,
@@ -271,12 +271,12 @@ export default function TodayForm({
                 side read as two separate choices; an inset track with the
                 active segment raised reads as one setting with two values,
                 which is what this is. */}
-            <div className="flex gap-1 rounded-lg border bg-muted p-1">
+            <div className="flex gap-1 rounded-xl border bg-muted p-1">
               <button
                 type="button"
                 aria-pressed={g.mode === "pairs"}
                 className={cn(
-                  "min-h-[40px] flex-1 rounded-md px-2 py-[9px] text-[0.86rem] font-semibold transition-[background-color,color,box-shadow] duration-150 ease-ease",
+                  "min-h-[40px] flex-1 rounded-xl px-2 py-[9px] text-[0.86rem] font-semibold transition-[background-color,color,box-shadow] duration-150 ease-ease",
                   g.mode === "pairs"
                     ? "bg-card text-foreground shadow-card"
                     : "text-muted-foreground hover:text-foreground",
@@ -289,7 +289,7 @@ export default function TodayForm({
                 type="button"
                 aria-pressed={g.mode === "all-half"}
                 className={cn(
-                  "min-h-[40px] flex-1 rounded-md px-2 py-[9px] text-[0.86rem] font-semibold transition-[background-color,color,box-shadow] duration-150 ease-ease",
+                  "min-h-[40px] flex-1 rounded-xl px-2 py-[9px] text-[0.86rem] font-semibold transition-[background-color,color,box-shadow] duration-150 ease-ease",
                   g.mode === "all-half"
                     ? "bg-card text-foreground shadow-card"
                     : "text-muted-foreground hover:text-foreground",

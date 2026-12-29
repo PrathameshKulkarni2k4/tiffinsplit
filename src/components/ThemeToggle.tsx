@@ -37,7 +37,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       // so it does not have to be kept in sync with a value React cannot see.
       aria-label="Switch between light and dark"
       title="Switch between light and dark"
-      className={`grid h-9 w-9 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground ${className}`}
+      className={`grid h-9 w-9 cursor-pointer place-items-center rounded-xl border-0 bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground ${className}`}
     >
       <Sun className="hidden h-[18px] w-[18px] dark:block" aria-hidden="true" />
       <Moon className="h-[18px] w-[18px] dark:hidden" aria-hidden="true" />

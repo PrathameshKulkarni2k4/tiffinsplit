@@ -83,7 +83,7 @@ export default function MonthPicker({
         }}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="flex min-h-[44px] w-full cursor-pointer items-center gap-2 rounded-md border border-input bg-card px-3 text-sm font-medium shadow-card transition-colors hover:border-primary/40 hover:bg-accent hover:text-accent-foreground sm:w-auto"
+        className="flex min-h-[44px] w-full cursor-pointer items-center gap-2 rounded-xl border border-input bg-card px-3 text-sm font-medium shadow-card transition-colors hover:border-primary/40 hover:bg-accent hover:text-accent-foreground sm:w-auto"
       >
         <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         {pretty(month)}
@@ -96,7 +96,7 @@ export default function MonthPicker({
             type="button"
             onClick={() => setYear((v) => v - 1)}
             aria-label="Previous year"
-            className="grid h-11 w-11 cursor-pointer place-items-center rounded-lg border border-input bg-card transition-colors hover:bg-accent"
+            className="grid h-11 w-11 cursor-pointer place-items-center rounded-xl border border-input bg-card transition-colors hover:bg-accent"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -105,7 +105,7 @@ export default function MonthPicker({
             type="button"
             onClick={() => setYear((v) => v + 1)}
             aria-label="Next year"
-            className="grid h-11 w-11 cursor-pointer place-items-center rounded-lg border border-input bg-card transition-colors hover:bg-accent"
+            className="grid h-11 w-11 cursor-pointer place-items-center rounded-xl border border-input bg-card transition-colors hover:bg-accent"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -123,7 +123,7 @@ export default function MonthPicker({
                 onClick={() => choose(value)}
                 aria-current={isSelected ? "true" : undefined}
                 className={cn(
-                  "min-h-[48px] cursor-pointer rounded-lg border text-sm font-semibold transition-colors",
+                  "min-h-[48px] cursor-pointer rounded-xl border text-sm font-semibold transition-colors",
                   isSelected
                     ? "border-primary bg-accent text-accent-foreground"
                     : "border-border bg-card hover:bg-accent hover:text-accent-foreground",
@@ -142,14 +142,14 @@ export default function MonthPicker({
           <button
             type="button"
             onClick={() => choose(thisMonth())}
-            className="min-h-[44px] flex-1 cursor-pointer rounded-lg border border-input bg-card text-sm font-medium transition-colors hover:bg-accent"
+            className="min-h-[44px] flex-1 cursor-pointer rounded-xl border border-input bg-card text-sm font-medium transition-colors hover:bg-accent"
           >
             This month
           </button>
           <button
             type="button"
             onClick={() => choose(shiftMonth(thisMonth(), -1))}
-            className="min-h-[44px] flex-1 cursor-pointer rounded-lg border border-input bg-card text-sm font-medium transition-colors hover:bg-accent"
+            className="min-h-[44px] flex-1 cursor-pointer rounded-xl border border-input bg-card text-sm font-medium transition-colors hover:bg-accent"
           >
             Last month
           </button>

@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
  * right - it has to read as "still working" rather than as an entrance.
  */
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-lg bg-muted", className)} />;
+  return <div className={cn("animate-pulse rounded-xl bg-muted", className)} />;
 }
 
 /** Title, subtitle, and a control on the right - the shape every page opens with. */
@@ -33,7 +33,7 @@ export function StatRowSkeleton({ count = 3 }: { count?: number }) {
   return (
     <div className="mb-[18px] grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3.5">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="rounded-xl border bg-card px-[18px] py-4">
+        <div key={i} className="rounded-2xl border bg-card px-[18px] py-4">
           <Skeleton className="h-[11px] w-[80px]" />
           <Skeleton className="mt-2.5 h-[28px] w-[110px]" />
         </div>
@@ -47,7 +47,7 @@ export function CardListSkeleton({ rows = 5 }: { rows?: number }) {
   return (
     <div className="space-y-[18px]">
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="rounded-xl border bg-card px-5 py-[18px]">
+        <div key={i} className="rounded-2xl border bg-card px-5 py-[18px]">
           <div className="flex items-center justify-between gap-3">
             <Skeleton className="h-[18px] w-[140px]" />
             <Skeleton className="h-[18px] w-[76px]" />
@@ -62,7 +62,7 @@ export function CardListSkeleton({ rows = 5 }: { rows?: number }) {
 /** A table with a header band and body rows. */
 export function TableSkeleton({ rows = 7, cols = 4 }: { rows?: number; cols?: number }) {
   return (
-    <div className="overflow-hidden rounded-xl border bg-card">
+    <div className="overflow-hidden rounded-2xl border bg-card">
       <div className="flex gap-4 border-b px-4 py-3">
         {Array.from({ length: cols }).map((_, i) => (
           <Skeleton key={i} className="h-[11px] flex-1" />
@@ -81,5 +81,5 @@ export function TableSkeleton({ rows = 7, cols = 4 }: { rows?: number; cols?: nu
 
 /** A single wide block - the Today form, or a month of orders in one card. */
 export function BlockSkeleton() {
-  return <Skeleton className="mb-4 h-[180px] w-full rounded-xl" />;
+  return <Skeleton className="mb-4 h-[180px] w-full rounded-2xl" />;
 }

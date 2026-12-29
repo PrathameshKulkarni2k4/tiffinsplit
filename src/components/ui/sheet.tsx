@@ -85,7 +85,7 @@ export default function Sheet({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="-mr-1 grid h-9 w-9 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            className="-mr-1 grid h-9 w-9 cursor-pointer place-items-center rounded-xl border-0 bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

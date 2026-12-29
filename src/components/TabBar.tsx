@@ -135,7 +135,7 @@ export default function TabBar() {
         <span
           aria-hidden="true"
           className={cn(
-            "tab-lens pointer-events-none absolute bottom-1 top-1 rounded-xl",
+            "tab-lens pointer-events-none absolute bottom-1 top-1 rounded-2xl",
             drag ? "transition-none" : "transition-[left,width] duration-200 ease-out",
           )}
           style={{ left: lens.x, width: lens.w }}
@@ -157,7 +157,7 @@ export default function TabBar() {
               if (moved.current) e.preventDefault();
             }}
             className={cn(
-              "relative z-10 flex min-h-[54px] flex-1 flex-col items-center justify-center gap-[3px] rounded-xl px-0.5 py-1.5 text-[0.7rem] font-semibold leading-none transition-colors hover:no-underline",
+              "relative z-10 flex min-h-[54px] flex-1 flex-col items-center justify-center gap-[3px] rounded-2xl px-0.5 py-1.5 text-[0.7rem] font-semibold leading-none transition-colors hover:no-underline",
               active || lit ? "text-accent-foreground" : "text-muted-foreground",
             )}
           >

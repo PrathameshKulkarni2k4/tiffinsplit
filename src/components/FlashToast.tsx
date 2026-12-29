@@ -66,7 +66,7 @@ function UndoButton({ batch }: { batch: string }) {
       <input type="hidden" name="batch" value={batch} />
       <button
         type="submit"
-        className="cursor-pointer rounded-lg border border-input bg-card px-2.5 py-1.5 text-[0.8rem] font-semibold transition-colors hover:bg-accent hover:text-accent-foreground"
+        className="cursor-pointer rounded-xl border border-input bg-card px-2.5 py-1.5 text-[0.8rem] font-semibold transition-colors hover:bg-accent hover:text-accent-foreground"
       >
         Undo
       </button>
