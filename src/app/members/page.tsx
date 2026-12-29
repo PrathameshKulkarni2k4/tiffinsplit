@@ -15,6 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata = { title: "Members" };
 
@@ -34,8 +35,7 @@ export default async function MembersPage() {
 
   return (
     <>
-      <h1>Members</h1>
-      <p className="mb-5 text-muted-foreground">Approve new sign-ins and manage roles.</p>
+      <PageHeader title="Members" subtitle="Approve new sign-ins and manage roles." />
 
       <h2>Pending approval ({pending.length})</h2>
       {pending.length === 0 ? (

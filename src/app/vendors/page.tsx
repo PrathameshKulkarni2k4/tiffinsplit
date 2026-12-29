@@ -16,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import PageHeader from "@/components/PageHeader";
 
 type SearchParams = { month?: string };
 
@@ -36,15 +37,9 @@ export default async function VendorsPage({ searchParams }: { searchParams?: Sea
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1>Messes owed</h1>
-          <p className="text-muted-foreground">
-            What the group owes each mess this month
-          </p>
-        </div>
+      <PageHeader title="Messes owed" subtitle="What the group owes each mess this month">
         <MonthPicker month={month} />
-      </div>
+      </PageHeader>
 
       {rows.length === 0 ? (
         <EmptyState

@@ -4,6 +4,7 @@ import { getMesses, getMembers } from "@/lib/data";
 import { groupsFromOrders, keepOwnPeople, lastMessByUser, type LoggedOrder, type TodayGroup } from "@/lib/split";
 import TodayForm from "./TodayForm";
 import { Card } from "@/components/ui/card";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata = { title: "Today" };
 
@@ -98,7 +99,7 @@ export default async function TodayPage() {
 
   return (
     <>
-      <h1>Today</h1>
+      <PageHeader title="Today" />
       <TodayForm
         messes={messes}
         members={members}

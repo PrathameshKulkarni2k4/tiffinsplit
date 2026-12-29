@@ -7,6 +7,7 @@ import MonthPicker from "@/components/MonthPicker";
 import DensityToggle from "@/components/DensityToggle";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import PageHeader from "@/components/PageHeader";
 
 type SearchParams = { month?: string };
 
@@ -40,18 +41,12 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1>Dashboard</h1>
-          <p className="text-muted-foreground">{prettyMonth(month)}</p>
-        </div>
-        <div className="flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:items-center">
-          <MonthPicker month={month} />
-          <Button asChild>
-            <Link href="/today">Log a tiffin</Link>
-          </Button>
-        </div>
-      </div>
+      <PageHeader title="Dashboard" subtitle={prettyMonth(month)}>
+        <MonthPicker month={month} />
+        <Button asChild>
+          <Link href="/today">Log a tiffin</Link>
+        </Button>
+      </PageHeader>
 
       <Card className="px-5 py-[18px]">
         <div className="text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-muted-foreground">

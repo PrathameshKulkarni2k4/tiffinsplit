@@ -19,6 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import PageHeader from "@/components/PageHeader";
 
 // Names this page in the browser tab. The layout's template appends the app
 // name, so the tab reads "Orders · TiffinSplit".
@@ -64,18 +65,12 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1>Orders</h1>
-          <p className="text-muted-foreground">Every tiffin logged this month</p>
-        </div>
-        <div className="flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:items-center">
-          <MonthPicker month={month} />
-          <Button asChild>
-            <Link href="/orders/new">+ Log a tiffin</Link>
-          </Button>
-        </div>
-      </div>
+      <PageHeader title="Orders" subtitle="Every tiffin logged this month">
+        <MonthPicker month={month} />
+        <Button asChild>
+          <Link href="/orders/new">+ Log a tiffin</Link>
+        </Button>
+      </PageHeader>
 
       {/* A plain GET form, so search works without JavaScript and the result is
           a URL you can send to someone. The month rides along as a hidden

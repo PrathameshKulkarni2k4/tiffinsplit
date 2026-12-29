@@ -10,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata = { title: "Month by month" };
 
@@ -23,10 +24,10 @@ export default async function MonthsPage() {
 
   return (
     <>
-      <h1>Month by month</h1>
-      <p className="mb-5 text-muted-foreground">
-        Orders and the group total for the last twelve months.
-      </p>
+      <PageHeader
+        title="Month by month"
+        subtitle="Orders and the group total for the last twelve months."
+      />
 
       <Card className="overflow-hidden md:overflow-clip">
         <Table>
