@@ -27,8 +27,10 @@ export const metadata = { title: "Orders" };
 
 type SearchParams = { month?: string; q?: string };
 
+// Quiet by default. As a bordered pill this repeated down every row was the
+// loudest thing on the page - the delete is a rare action, not the row's job.
 const DELETE_CLASS =
-  "border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive";
+  "border-transparent text-destructive hover:bg-destructive/10 hover:text-destructive";
 
 function Portion({ order }: { order: { tiffin_type: string; full_qty: number | null; half_qty: number | null } }) {
   return <Badge variant={portionVariant(order.tiffin_type)}>{portionLabel(order)}</Badge>;
