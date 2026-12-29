@@ -1,7 +1,8 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   CalendarPlus,
   FileText,
@@ -21,29 +22,152 @@ const TABS: { href: string; label: string; Icon: LucideIcon }[] = [
   { href: "/messes", label: "Messes", Icon: Store },
 ];
 
-/** Bottom tab bar, shown on small screens only. */
+/**
+ * Bottom tab bar, small screens only.
+ *
+ * The selection is a lens that follows the finger, the way the iOS 26 tab bar
+ * does: press anywhere on the bar and the highlight appears under your finger,
+ * drag and it tracks you, lift and the tab you are over becomes the one you
+ * opened. It is a drag, not a row of buttons that each jump on tap.
+ *
+ * Tap still works - a press and release on the same tab is a normal Link click.
+ * The pointer handlers only take over once the finger has actually moved.
+ */
 export default function TabBar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const nav = React.useRef<HTMLElement>(null);
+  const moved = React.useRef(false);
+  const [drag, setDrag] = React.useState(false);
+  const [lens, setLens] = React.useState<{ x: number; w: number } | null>(null);
+  const [under, setUnder] = React.useState<number>(-1);
+
+  const activeIndex = TABS.findIndex(
+    (t) => pathname === t.href || pathname.startsWith(t.href + "/"),
+  );
+
+  const tabRects = React.useCallback(() => {
+    const el = nav.current;
+    if (!el) return [] as DOMRect[];
+    return Array.from(el.querySelectorAll<HTMLElement>("[data-tab]")).map((t) =>
+      t.getBoundingClientRect(),
+    );
+  }, []);
+
+  const indexAt = React.useCallback((clientX: number, rects: DOMRect[]) => {
+    for (let i = 0; i < rects.length; i++) {
+      if (clientX >= rects[i].left && clientX <= rects[i].right) return i;
+    }
+    return -1;
+  }, []);
+
+  // Sit on the active tab whenever the route changes or the bar resizes.
+  React.useEffect(() => {
+    function place() {
+      const el = nav.current;
+      const rects = tabRects();
+      if (!el || activeIndex < 0 || !rects[activeIndex]) return;
+      const base = el.getBoundingClientRect().left;
+      setLens({ x: rects[activeIndex].left - base, w: rects[activeIndex].width });
+    }
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [pathname, activeIndex, tabRects]);
+
+  function onPointerDown(e: React.PointerEvent) {
+    const el = nav.current;
+    if (!el) return;
+    const rects = tabRects();
+    const i = indexAt(e.clientX, rects);
+    if (i < 0) return;
+    moved.current = false;
+    setDrag(true);
+    setUnder(i);
+    setLens({ x: rects[i].left - el.getBoundingClientRect().left, w: rects[i].width });
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  }
+
+  function onPointerMove(e: React.PointerEvent) {
+    const el = nav.current;
+    if (!el || !drag) return;
+    const rects = tabRects();
+    const i = indexAt(e.clientX, rects);
+    if (i < 0) return;
+    moved.current = true;
+    setUnder(i);
+    // The lens centres on the finger - that is the part that reads as "follows".
+    setLens({ x: e.clientX - rects[i].width / 2 - el.getBoundingClientRect().left, w: rects[i].width });
+  }
+
+  function onPointerUp(e: React.PointerEvent) {
+    if (!drag) return;
+    const rects = tabRects();
+    const i = indexAt(e.clientX, rects);
+    setDrag(false);
+    setUnder(-1);
+    // Put it back on the active tab; a push will move it again when the route lands.
+    const el = nav.current;
+    if (el && activeIndex >= 0 && rects[activeIndex]) {
+      setLens({
+        x: rects[activeIndex].left - el.getBoundingClientRect().left,
+        w: rects[activeIndex].width,
+      });
+    }
+    if (i >= 0 && i !== activeIndex) router.push(TABS[i].href);
+  }
 
   return (
     <nav
+      ref={nav}
       aria-label="Main"
-      className="chrome-glass fixed inset-x-0 bottom-0 z-20 flex border-t px-1.5 pt-1 md:hidden"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={() => {
+        setDrag(false);
+        setUnder(-1);
+      }}
+      className="chrome-glass fixed inset-x-0 bottom-0 z-20 flex touch-none select-none border-t px-1.5 pt-1 md:hidden"
       style={{ paddingBottom: "calc(4px + env(safe-area-inset-bottom, 0px))" }}
     >
-      {TABS.map(({ href, label, Icon }) => {
-        const active = pathname === href || pathname.startsWith(href + "/");
+      {lens && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "tab-lens pointer-events-none absolute bottom-1 top-1 rounded-xl",
+            drag ? "transition-none" : "transition-[left,width] duration-200 ease-out",
+          )}
+          style={{ left: lens.x, width: lens.w }}
+        />
+      )}
+
+      {TABS.map(({ href, label, Icon }, i) => {
+        const active = i === activeIndex;
+        const lit = under === i;
         return (
           <Link
             key={href}
             href={href}
+            data-tab
             aria-current={active ? "page" : undefined}
+            onClick={(e) => {
+              // A drag that ended on a different tab has already pushed a route;
+              // the click the browser fires afterwards must not undo it.
+              if (moved.current) e.preventDefault();
+            }}
             className={cn(
-              "flex min-h-[54px] flex-1 flex-col items-center justify-center gap-[3px] rounded-xl px-0.5 py-1.5 text-[0.7rem] font-semibold leading-none hover:no-underline",
-              active ? "bg-accent text-accent-foreground" : "text-muted-foreground",
+              "relative z-10 flex min-h-[54px] flex-1 flex-col items-center justify-center gap-[3px] rounded-xl px-0.5 py-1.5 text-[0.7rem] font-semibold leading-none transition-colors hover:no-underline",
+              active || lit ? "text-accent-foreground" : "text-muted-foreground",
             )}
           >
-            <Icon className="h-[22px] w-[22px]" aria-hidden="true" />
+            <Icon
+              className={cn(
+                "h-[22px] w-[22px] transition-transform duration-150",
+                lit && "scale-110",
+              )}
+              aria-hidden="true"
+            />
             <span>{label}</span>
           </Link>
         );
