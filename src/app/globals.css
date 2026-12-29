@@ -413,16 +413,26 @@ h2 {
 /* ------------------------------------------------------------------
    Chrome glass.
 
-   The one place a translucent surface earns its keep: the app bar and the tab
-   bar, because content scrolls underneath them. It is glass on the chrome, not
-   on the data - an amount is never read through a blur.
+   Modelled on Monochrome's "Liquid Glass" - an Android AGSL shader: a
+   physically based lens with Fresnel rim lighting. The web has no AGSL, so
+   this is the CSS approximation of the same three parts:
 
-   The fallback is the solid card colour, for browsers without backdrop-filter.
+     the frosted fill   backdrop-filter: blur + saturate
+     the rim light      a hairline inset highlight on the lit edge
+     the glass body     a slightly translucent card colour
+
+   On the chrome only - the app bar and the tab bar, because content scrolls
+   under them. An amount is never read through a blur.
    ------------------------------------------------------------------ */
 .chrome-glass {
-  background: hsl(var(--ui-card) / 0.82);
-  backdrop-filter: saturate(180%) blur(12px);
-  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  background: hsl(var(--ui-card) / 0.72);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  /* The rim: a bright hairline on the top edge and a dim one on the bottom -
+     the same lit-edge / far-edge pairing the Fresnel term gives. */
+  box-shadow:
+    inset 0 1px 0 0 hsl(var(--ui-card-foreground) / 0.10),
+    inset 0 -1px 0 0 hsl(var(--ui-card-foreground) / 0.04);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
