@@ -69,8 +69,17 @@ export default async function VendorsPage({ searchParams }: { searchParams?: Sea
             </TableHeader>
             <TableBody>
               {rows.map((r) => (
-                <TableRow key={r.id}>
-                  <TableCell>{r.name}</TableCell>
+                <TableRow key={r.id} className="relative">
+                  <TableCell>
+                    {/* The link covers the whole row, so the tap target is the
+                        row rather than three words of the mess name. */}
+                    <Link
+                      href={`/vendors/${r.id}?month=${month}`}
+                      className="absolute inset-0 flex items-center px-3 font-medium hover:underline"
+                    >
+                      {r.name}
+                    </Link>
+                  </TableCell>
                   <TableCell className="text-right tabular-nums">{r.orders}</TableCell>
                   <TableCell className="text-right font-semibold tabular-nums">
                     {money(r.total)}
