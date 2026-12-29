@@ -25,21 +25,6 @@ import {
 
 type SearchParams = { month?: string };
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <Card className="px-[18px] py-4">
-      <div className="text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-muted-foreground">
-        {label}
-      </div>
-      {/* The number is the point of the card, so it gets the display treatment:
-          mono, tight tracking, and enough size to read at arm's length. */}
-      <div className="fig mt-2 text-[1.75rem] font-semibold leading-none tracking-tight">
-        {value}
-      </div>
-    </Card>
-  );
-}
-
 export const metadata = { title: "Dashboard" };
 
 export default async function DashboardPage({ searchParams }: { searchParams?: SearchParams }) {
@@ -73,11 +58,23 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
         </div>
       </div>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3.5">
-        <Stat label="My dues this month" value={money(mine)} />
-        <Stat label="Group total" value={money(total)} />
-        <Stat label="Orders logged" value={String(orders.length)} />
-      </div>
+      {/* One number, not three.
+          "My dues" is the number you open the app for; the other two are
+          context. Three equal tiles said they mattered the same amount, which
+          made the eye do the work of deciding what to read. */}
+      <Card className="mb-3.5 px-5 py-[18px]">
+        <div className="text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-muted-foreground">
+          My dues this month
+        </div>
+        <div className="fig mt-2 text-[2.25rem] font-semibold leading-none tracking-tight">
+          {money(mine)}
+        </div>
+        <div className="mt-2.5 text-sm text-muted-foreground">
+          Group total <span className="fig font-medium text-foreground">{money(total)}</span>
+          {" · "}
+          {orders.length} {orders.length === 1 ? "order" : "orders"} logged
+        </div>
+      </Card>
 
       <div className="lg:mt-7 lg:grid lg:grid-cols-2 lg:gap-x-5">
         <section>
