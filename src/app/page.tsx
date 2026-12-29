@@ -75,7 +75,7 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
         ))}
       </nav>
 
-      <div className="mt-7 flex items-center gap-3 border-t pt-4 text-sm text-muted-foreground">
+      <div className="mt-8 flex items-center gap-3 text-sm text-muted-foreground">
         <span>Table density</span>
         <DensityToggle />
       </div>
