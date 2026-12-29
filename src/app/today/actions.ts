@@ -92,11 +92,13 @@ export async function logToday(formData: FormData) {
     }
   }
 
-  const { error: orderErr } = await supabase.from("orders").insert(orderRows);
-  if (orderErr) throw new Error(orderErr.message);
-
-  const { error: shareErr } = await supabase.from("order_shares").insert(shareRows);
-  if (shareErr) throw new Error(shareErr.message);
+  // One call, one transaction. These were two inserts: if the shares one
+  // failed, the orders stayed - on the list, in the totals, owed by nobody.
+  const { error: logErr } = await supabase.rpc("log_orders", {
+    p_orders: orderRows,
+    p_shares: shareRows,
+  });
+  if (logErr) throw new Error(logErr.message);
 
   revalidatePath("/");
   revalidatePath("/orders");

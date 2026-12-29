@@ -9,6 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import DateField from "@/components/DateField";
+import { todayISO } from "@/lib/format";
 import { basketPrice } from "@/lib/basket";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
@@ -29,9 +30,10 @@ export default function OrderForm({
   loggedKeys: string[];
 }) {
   const [messId, setMessId] = useState(messes[0]?.id ?? "");
-  const [orderDate, setOrderDate] = useState(
-    () => new Date().toISOString().slice(0, 10),
-  );
+  // todayISO() is in Asia/Kolkata. toISOString() is UTC, so between 00:00 and
+  // 05:30 IST it gave yesterday - and the Today screen already used the right
+  // one, so the two screens disagreed.
+  const [orderDate, setOrderDate] = useState(() => todayISO());
   const [type, setType] = useState<"full" | "half" | "mixed">("full");
   // Only meaningful for a mixed order: how many of each go into the basket.
   const [fullQty, setFullQty] = useState(1);

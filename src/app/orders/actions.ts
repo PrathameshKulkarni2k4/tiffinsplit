@@ -59,30 +59,32 @@ export async function createOrder(formData: FormData) {
     }
   }
 
-  const { data: order, error } = await supabase
-    .from("orders")
-    .insert({
-      order_date,
-      mess_id,
-      tiffin_type,
-      unit_price,
-      full_qty,
-      half_qty,
-      created_by: user.id,
-      notes,
-    })
-    .select("id")
-    .single();
-  if (error) throw new Error(error.message);
-
+  // The id is generated here rather than by the database, so the order and its
+  // shares can be written in one call - and one transaction.
+  const orderId = crypto.randomUUID();
   const shares = splitEqually(unit_price, sharerIds).map((s) => ({
-    order_id: order.id,
+    order_id: orderId,
     user_id: s.userId,
     share_amount: s.amount,
   }));
 
-  const { error: shareError } = await supabase.from("order_shares").insert(shares);
-  if (shareError) throw new Error(shareError.message);
+  const { error: logError } = await supabase.rpc("log_orders", {
+    p_orders: [
+      {
+        id: orderId,
+        order_date,
+        mess_id,
+        tiffin_type,
+        unit_price,
+        created_by: user.id,
+        notes,
+        full_qty,
+        half_qty,
+      },
+    ],
+    p_shares: shares,
+  });
+  if (logError) throw new Error(logError.message);
 
   revalidateAll();
   redirect("/orders");
