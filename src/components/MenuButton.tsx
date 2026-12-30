@@ -84,7 +84,7 @@ export default function MenuButton({ isAdmin }: { isAdmin: boolean }) {
       {open && (
         <div
           role="menu"
-          className="menu-pop chrome-glass absolute right-0 top-[calc(100%+10px)] z-30 w-56 rounded-[28px] border p-1.5 shadow-lift"
+          className="menu-pop menu-glass absolute right-0 top-[calc(100%+10px)] z-30 w-56 rounded-[28px] border p-1.5 shadow-lift"
         >
           {links.map((it) => {
             const active = pathname === it.href || pathname.startsWith(it.href + "/");

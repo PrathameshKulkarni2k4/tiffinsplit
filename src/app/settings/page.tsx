@@ -1,7 +1,5 @@
 import PageHeader from "@/components/PageHeader";
-import ThemeToggle from "@/components/ThemeToggle";
-import DensityToggle from "@/components/DensityToggle";
-import { Card } from "@/components/ui/card";
+import SettingsRows from "@/components/SettingsRows";
 
 export const metadata = { title: "Settings" };
 
@@ -19,22 +17,7 @@ export default function SettingsPage() {
     <>
       <PageHeader title="Settings" subtitle="How the app looks on this device." />
 
-      <Card className="divide-y px-5 py-[18px]">
-        <div className="flex items-center justify-between gap-4 py-3">
-          <div>
-            <div className="font-semibold">Theme</div>
-            <div className="text-sm text-muted-foreground">Light or dark.</div>
-          </div>
-          <ThemeToggle />
-        </div>
-        <div className="flex items-center justify-between gap-4 py-3">
-          <div>
-            <div className="font-semibold">Table density</div>
-            <div className="text-sm text-muted-foreground">Comfortable or compact rows.</div>
-          </div>
-          <DensityToggle />
-        </div>
-      </Card>
+      <SettingsRows />
     </>
   );
 }

@@ -20,7 +20,8 @@ export const metadata = { title: "Month by month" };
  * gets its own, and the landing screen links to it.
  */
 export default async function MonthsPage() {
-  const summary = await getMonthsSummary(12);
+  // Only months with orders - eight rows of zeros is not information.
+  const summary = (await getMonthsSummary(12)).filter((m) => m.orders > 0);
 
   return (
     <>

@@ -547,3 +547,13 @@ h2 {
   transform-origin: top right;
   animation: menu-pop var(--dur-2) var(--ease) both;
 }
+
+/* The menu panel. It sits over page content - a "Log a tiffin" button showed
+   through the chrome-glass version, which is blur(2px) under refraction. A
+   menu has to be readable, so it is nearly opaque and blurred harder; the
+   glass read comes from the rim and the blur, not from letting text through. */
+.menu-glass {
+  background: hsl(var(--ui-card) / 0.94);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
