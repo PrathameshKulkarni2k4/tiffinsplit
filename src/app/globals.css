@@ -440,7 +440,10 @@ h2 {
    under them. An amount is never read through a blur.
    ------------------------------------------------------------------ */
 .chrome-glass {
-  position: relative;
+  /* No position here. Both surfaces are already positioned - the header is
+     sticky, the tab bar is fixed - and a `position: relative` in this file
+     comes after Tailwind's utilities, so it would override both and drop the
+     tab bar into normal flow at the top of the page. */
   background: hsl(var(--ui-card) / 0.72);
   backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
   -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
