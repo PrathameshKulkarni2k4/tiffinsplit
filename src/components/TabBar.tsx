@@ -155,7 +155,7 @@ export default function TabBar() {
         <span
           aria-hidden="true"
           className={cn(
-            "tab-lens pointer-events-none absolute bottom-1 top-1 rounded-2xl",
+            "tab-lens pointer-events-none absolute -bottom-1 -top-1 rounded-2xl",
             drag
               ? "transition-none"
               : "transition-[left,width,transform] duration-200 ease-out",
