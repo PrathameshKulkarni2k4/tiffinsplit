@@ -33,6 +33,9 @@ const TABS: { href: string; label: string; Icon: LucideIcon }[] = [
  * Tap still works - a press and release on the same tab is a normal Link click.
  * The pointer handlers only take over once the finger has actually moved.
  */
+/** How much wider the lens gets while it is being dragged. */
+const STRETCH = 1.18;
+
 export default function TabBar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -97,7 +100,10 @@ export default function TabBar() {
     moved.current = true;
     setUnder(i);
     // The lens centres on the finger - that is the part that reads as "follows".
-    setLens({ x: e.clientX - rects[i].width / 2 - el.getBoundingClientRect().left, w: rects[i].width });
+    // While dragging the lens stretches horizontally - a blob being pulled -
+    // and stays centred on the finger.
+    const w = rects[i].width * STRETCH;
+    setLens({ x: e.clientX - w / 2 - el.getBoundingClientRect().left, w });
   }
 
   // Put the lens back on the active tab. Called when a drag ends somewhere
@@ -148,14 +154,14 @@ export default function TabBar() {
         setUnder(-1);
         settle();
       }}
-      className="chrome-glass fixed inset-x-3 bottom-3 z-20 flex touch-none select-none rounded-full border px-1.5 pt-1 shadow-lift md:hidden"
+      className="chrome-glass fixed inset-x-3 bottom-3 z-20 flex touch-none select-none rounded-[28px] border px-1.5 pt-1 shadow-lift md:hidden"
       style={{ paddingBottom: "calc(4px + env(safe-area-inset-bottom, 0px))" }}
     >
       {lens && (
         <span
           aria-hidden="true"
           className={cn(
-            "tab-lens pointer-events-none absolute -bottom-1 -top-1 rounded-full",
+            "tab-lens pointer-events-none absolute -bottom-1 -top-1 rounded-[28px]",
             drag
               ? "transition-none"
               : "transition-[left,width,transform] duration-200 ease-out",
