@@ -527,7 +527,11 @@ h2 {
 }
 
 .page-fade {
-  animation: page-fade var(--dur-2) var(--ease) both;
+  /* `backwards`, not `both`. With `both` the animation stays in effect after it
+     ends - and an in-effect transform animation creates a stacking context,
+     which trapped the sheet's z-50 inside the page so the header and tab bar
+     painted over it. `backwards` holds only the start state during the delay. */
+  animation: page-fade var(--dur-2) var(--ease) backwards;
 }
 
 /* The hamburger menu. Grows out of the corner the button is in, so it reads
@@ -545,7 +549,9 @@ h2 {
 
 .menu-pop {
   transform-origin: top right;
-  animation: menu-pop var(--dur-2) var(--ease) both;
+  /* backwards, not both - same reason as page-fade: a filled transform
+     animation keeps a stacking context alive after it ends. */
+  animation: menu-pop var(--dur-2) var(--ease) backwards;
 }
 
 /* The menu panel. It sits over page content - a "Log a tiffin" button showed
