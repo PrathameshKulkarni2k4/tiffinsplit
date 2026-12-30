@@ -102,19 +102,22 @@ export default function TabBar() {
 
   function onPointerUp(e: React.PointerEvent) {
     if (!drag) return;
+    const el = nav.current;
+    if (!el) return;
     const rects = tabRects();
     const i = indexAt(e.clientX, rects);
     setDrag(false);
     setUnder(-1);
-    // Put it back on the active tab; a push will move it again when the route lands.
-    const el = nav.current;
-    if (el && activeIndex >= 0 && rects[activeIndex]) {
-      setLens({
-        x: rects[activeIndex].left - el.getBoundingClientRect().left,
-        w: rects[activeIndex].width,
-      });
-    }
-    if (i >= 0 && i !== activeIndex) router.push(TABS[i].href);
+    if (i < 0) return;
+
+    // Snap to the tab under the finger, not back to the active one.
+    // Resetting to the active tab here was the jitter: the lens animated back,
+    // then the route landed and the effect moved it forward again - a visible
+    // back-and-forth.
+    const base = el.getBoundingClientRect().left;
+    setLens({ x: rects[i].left - base, w: rects[i].width });
+
+    if (i !== activeIndex) router.push(TABS[i].href);
   }
 
   return (
@@ -137,9 +140,17 @@ export default function TabBar() {
           aria-hidden="true"
           className={cn(
             "tab-lens pointer-events-none absolute bottom-1 top-1 rounded-2xl",
-            drag ? "transition-none" : "transition-[left,width] duration-200 ease-out",
+            drag
+              ? "transition-none"
+              : "transition-[left,width,transform] duration-200 ease-out",
           )}
-          style={{ left: lens.x, width: lens.w }}
+          style={{
+            left: lens.x,
+            width: lens.w,
+            // The press swell: the glass grows under the finger, like a drop
+            // landing, and settles when it is let go.
+            transform: drag ? "scale(1.1)" : "scale(1)",
+          }}
         />
       )}
 
