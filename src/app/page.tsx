@@ -15,19 +15,10 @@ export const metadata = { title: "Dashboard" };
 /**
  * The landing screen answers one question: what do I owe this month?
  *
- * It used to show four destinations at once - the dues, the bills table, a
- * month-by-month table and recent orders - which meant the first screen of the
- * app repeated three screens that already existed one tab away. A first-time
- * visitor had to work out what to read.
- *
- * Now: one number, one action, and links to the screens that hold the rest.
+ * It used to show four destinations at once. Then one number plus four link
+ * cards - but those cards repeated what the tab bar and the menu already
+ * carry. Now it is the number, the month picker, and the Log a tiffin button.
  */
-const LINKS = [
-  { href: "/bills", label: "Everyone's dues", hint: "What each person owes" },
-  { href: "/orders", label: "Orders", hint: "Every tiffin logged" },
-  { href: "/vendors", label: "Messes owed", hint: "Totals per mess" },
-  { href: "/months", label: "Month by month", hint: "This month against the last" },
-];
 
 export default async function DashboardPage({ searchParams }: { searchParams?: SearchParams }) {
   const user = await getSessionUser();
@@ -61,18 +52,6 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
         </div>
       </Card>
 
-      <nav aria-label="Go to" className="mt-4 grid grid-cols-2 gap-2.5">
-        {LINKS.map((l) => (
-          <Link
-            key={l.href}
-            href={`${l.href}?month=${month}`}
-            className="rounded-2xl border bg-card px-4 py-3 text-foreground no-underline shadow-card transition-colors hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
-          >
-            <span className="block font-semibold">{l.label}</span>
-            <span className="mt-0.5 block text-sm text-muted-foreground">{l.hint}</span>
-          </Link>
-        ))}
-      </nav>
 
     </>
   );

@@ -7,7 +7,13 @@ import { Menu, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-const LINKS = [
+/**
+ * The links the bottom tab bar already has. They only appear in the menu on
+ * desktop - on a phone the tab bar is right there, and listing them twice is
+ * the same five destinations in two places.
+ */
+const TAB_LINKS = [
+  { href: "/today", label: "Today" },
   { href: "/orders", label: "Orders" },
   { href: "/bills", label: "Bills" },
   { href: "/vendors", label: "Messes owed" },
@@ -50,10 +56,12 @@ export default function MenuButton({ isAdmin }: { isAdmin: boolean }) {
     };
   }, [open]);
 
+  // The tab links come first and are desktop-only; the rest are always shown.
   const links = [
-    ...LINKS,
-    ...(isAdmin ? [{ href: "/members", label: "Members" }] : []),
-    { href: "/settings", label: "Settings" },
+    ...TAB_LINKS.map((l) => ({ ...l, desktopOnly: true })),
+    { href: "/months", label: "Month by month", desktopOnly: false },
+    ...(isAdmin ? [{ href: "/members", label: "Members", desktopOnly: false }] : []),
+    { href: "/settings", label: "Settings", desktopOnly: false },
   ];
 
   return (
@@ -87,7 +95,8 @@ export default function MenuButton({ isAdmin }: { isAdmin: boolean }) {
                 role="menuitem"
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "block rounded-full px-4 py-2.5 text-[0.95rem] font-medium transition-colors hover:no-underline",
+                  "rounded-full px-4 py-2.5 text-[0.95rem] font-medium transition-colors hover:no-underline",
+                  it.desktopOnly ? "hidden md:block" : "block",
                   active ? "bg-accent text-accent-foreground" : "text-foreground hover:bg-accent",
                 )}
               >
