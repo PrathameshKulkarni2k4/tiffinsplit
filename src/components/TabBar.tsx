@@ -148,14 +148,14 @@ export default function TabBar() {
         setUnder(-1);
         settle();
       }}
-      className="chrome-glass fixed inset-x-3 bottom-3 z-20 flex touch-none select-none rounded-2xl border px-1.5 pt-1 shadow-lift md:hidden"
+      className="chrome-glass fixed inset-x-3 bottom-3 z-20 flex touch-none select-none rounded-full border px-1.5 pt-1 shadow-lift md:hidden"
       style={{ paddingBottom: "calc(4px + env(safe-area-inset-bottom, 0px))" }}
     >
       {lens && (
         <span
           aria-hidden="true"
           className={cn(
-            "tab-lens pointer-events-none absolute -bottom-1 -top-1 rounded-2xl",
+            "tab-lens pointer-events-none absolute -bottom-1 -top-1 rounded-full",
             drag
               ? "transition-none"
               : "transition-[left,width,transform] duration-200 ease-out",
@@ -185,7 +185,7 @@ export default function TabBar() {
               if (moved.current) e.preventDefault();
             }}
             className={cn(
-              "relative z-10 flex min-h-[54px] flex-1 flex-col items-center justify-center gap-[3px] rounded-2xl px-0.5 py-1.5 text-[0.7rem] font-semibold leading-none transition-colors hover:no-underline",
+              "relative z-10 flex min-h-[54px] flex-1 flex-col items-center justify-center gap-[3px] rounded-full px-0.5 py-1.5 text-[0.7rem] font-semibold leading-none transition-colors hover:no-underline",
               active || lit ? "text-foreground" : "text-muted-foreground",
             )}
           >
