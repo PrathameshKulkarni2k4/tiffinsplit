@@ -100,6 +100,18 @@ export default function TabBar() {
     setLens({ x: e.clientX - rects[i].width / 2 - el.getBoundingClientRect().left, w: rects[i].width });
   }
 
+  // Put the lens back on the active tab. Called when a drag ends somewhere
+  // that is not a tab, or is cancelled - without it the lens stays stranded
+  // wherever the finger left it.
+  function settle() {
+    const el = nav.current;
+    if (!el || activeIndex < 0) return;
+    const rects = tabRects();
+    if (!rects[activeIndex]) return;
+    const base = el.getBoundingClientRect().left;
+    setLens({ x: rects[activeIndex].left - base, w: rects[activeIndex].width });
+  }
+
   function onPointerUp(e: React.PointerEvent) {
     if (!drag) return;
     const el = nav.current;
@@ -108,7 +120,10 @@ export default function TabBar() {
     const i = indexAt(e.clientX, rects);
     setDrag(false);
     setUnder(-1);
-    if (i < 0) return;
+    if (i < 0) {
+      settle();
+      return;
+    }
 
     // Snap to the tab under the finger, not back to the active one.
     // Resetting to the active tab here was the jitter: the lens animated back,
@@ -131,6 +146,7 @@ export default function TabBar() {
       onPointerCancel={() => {
         setDrag(false);
         setUnder(-1);
+        settle();
       }}
       className="chrome-glass fixed inset-x-3 bottom-3 z-20 flex touch-none select-none rounded-2xl border px-1.5 pt-1 shadow-lift md:hidden"
       style={{ paddingBottom: "calc(4px + env(safe-area-inset-bottom, 0px))" }}
@@ -170,7 +186,7 @@ export default function TabBar() {
             }}
             className={cn(
               "relative z-10 flex min-h-[54px] flex-1 flex-col items-center justify-center gap-[3px] rounded-2xl px-0.5 py-1.5 text-[0.7rem] font-semibold leading-none transition-colors hover:no-underline",
-              active || lit ? "text-accent-foreground" : "text-muted-foreground",
+              active || lit ? "text-foreground" : "text-muted-foreground",
             )}
           >
             <Icon

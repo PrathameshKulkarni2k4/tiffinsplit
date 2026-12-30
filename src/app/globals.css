@@ -496,9 +496,17 @@ h2 {
 /* The tab lens - what moves under your finger. iOS 26 has a glass droplet that
    tracks the drag; this is the same idea in CSS: a translucent pill with a lit
    rim, sitting on the glass bar. */
+/* The lens is glass, not a colour. A faint white tint, a lit rim, a hairline
+   edge - the way the selected pill reads in the iOS 26 tab bar. No brand
+   colour: the active tab is marked by the glass, and its label is the plain
+   foreground. */
 .tab-lens {
-  background: hsl(var(--ui-accent) / 0.92);
+  background: hsl(var(--ui-card-foreground) / 0.07);
+  border: 1px solid hsl(var(--ui-card-foreground) / 0.14);
   box-shadow:
-    inset 0 1px 0 0 hsl(var(--ui-accent-foreground) / 0.16),
+    inset 0 1px 0 0 hsl(var(--ui-card-foreground) / 0.18),
+    inset 0 -1px 0 0 hsl(var(--ui-card-foreground) / 0.06),
     0 1px 6px hsl(var(--ui-foreground) / 0.08);
+  backdrop-filter: blur(6px) saturate(160%);
+  -webkit-backdrop-filter: blur(6px) saturate(160%);
 }
