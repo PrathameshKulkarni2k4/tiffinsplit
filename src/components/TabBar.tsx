@@ -120,6 +120,7 @@ export default function TabBar() {
   return (
     <nav
       ref={nav}
+      id="tab-bar"
       aria-label="Main"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
