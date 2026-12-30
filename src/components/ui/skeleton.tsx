@@ -14,7 +14,11 @@ import { cn } from "@/lib/utils";
 export function Skeleton({ className }: { className?: string }) {
   // aria-hidden: a skeleton is not content - a screen reader should skip it
   // rather than announce empty boxes.
-  return <div aria-hidden="true" className={cn("animate-pulse rounded-xl bg-muted", className)} />;
+  //
+  // The shimmer is a light band sweeping across the block (see .skeleton in
+  // globals.css) instead of an opacity pulse - it reads as "loading" rather
+  // than as "flickering".
+  return <div aria-hidden="true" className={cn("skeleton rounded-xl", className)} />;
 }
 
 /** Title, subtitle, and a control on the right - the shape every page opens with. */
