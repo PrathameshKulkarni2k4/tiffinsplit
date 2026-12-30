@@ -12,7 +12,9 @@ import { cn } from "@/lib/utils";
  * right - it has to read as "still working" rather than as an entrance.
  */
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-xl bg-muted", className)} />;
+  // aria-hidden: a skeleton is not content - a screen reader should skip it
+  // rather than announce empty boxes.
+  return <div aria-hidden="true" className={cn("animate-pulse rounded-xl bg-muted", className)} />;
 }
 
 /** Title, subtitle, and a control on the right - the shape every page opens with. */
@@ -24,20 +26,6 @@ export function PageHeaderSkeleton({ control = true }: { control?: boolean }) {
         <Skeleton className="mt-2.5 h-[15px] w-[220px]" />
       </div>
       {control && <Skeleton className="h-11 w-full sm:h-10 sm:w-[160px]" />}
-    </div>
-  );
-}
-
-/** The three summary tiles on the dashboard. */
-export function StatRowSkeleton({ count = 3 }: { count?: number }) {
-  return (
-    <div className="mb-[18px] grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3.5">
-      {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="rounded-2xl border bg-card px-[18px] py-4">
-          <Skeleton className="h-[11px] w-[80px]" />
-          <Skeleton className="mt-2.5 h-[28px] w-[110px]" />
-        </div>
-      ))}
     </div>
   );
 }
