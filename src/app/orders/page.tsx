@@ -139,7 +139,7 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
             name="q"
             defaultValue={q}
             placeholder="A person or a mess"
-            className="min-h-[44px] w-full flex-1 border-0 bg-transparent py-2 text-sm text-foreground focus-visible:outline-none sm:min-h-0"
+            className="min-h-[44px] w-full flex-1 border-0 bg-transparent py-2 text-base text-foreground focus-visible:outline-none sm:min-h-0 md:text-sm"
           />
         </div>
       </form>

@@ -72,7 +72,7 @@ export default function MenuButton({ isAdmin }: { isAdmin: boolean }) {
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => setOpen((v) => !v)}
-        className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+        className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
       >
         {open ? (
           <X className="h-[20px] w-[20px]" aria-hidden="true" />

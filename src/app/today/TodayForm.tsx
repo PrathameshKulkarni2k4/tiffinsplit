@@ -36,7 +36,7 @@ function summaryLines(orders: PlannedOrder[]) {
 
 const LABEL = "mb-2 mt-4 text-[0.82rem] font-bold uppercase tracking-wide text-muted-foreground";
 const SELECT =
-  "min-h-[44px] rounded-xl border border-input bg-card px-2.5 py-2 text-sm font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-0";
+  "min-h-[44px] rounded-xl border border-input bg-card px-2.5 py-2 text-base font-semibold shadow-sm md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-0";
 
 export default function TodayForm({
   messes,
