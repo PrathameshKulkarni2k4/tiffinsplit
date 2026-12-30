@@ -25,7 +25,7 @@ import PageHeader from "@/components/PageHeader";
 // name, so the tab reads "Orders · TiffinSplit".
 export const metadata = { title: "Orders" };
 
-type SearchParams = { month?: string; q?: string };
+type SearchParams = { month?: string; q?: string; sort?: string; dir?: string };
 
 // Quiet by default. As a bordered pill this repeated down every row was the
 // loudest thing on the page - the delete is a rare action, not the row's job.
@@ -64,6 +64,52 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
           .some((v) => String(v).toLowerCase().includes(needle)),
       )
     : orders;
+
+  // Sort. Date-desc is the default and stays the default - the rule is that a
+  // sortable table must always be sorted by something, never left unordered.
+  const sort =
+    searchParams?.sort === "mess" || searchParams?.sort === "price"
+      ? searchParams.sort
+      : "date";
+  const dir = searchParams?.dir === "asc" ? "asc" : "desc";
+
+  const sorted = [...filtered].sort((a, b) => {
+    const d =
+      sort === "price"
+        ? a.unit_price - b.unit_price
+        : sort === "mess"
+          ? (a.messes?.name ?? "").localeCompare(b.messes?.name ?? "")
+          : a.order_date.localeCompare(b.order_date);
+    return dir === "asc" ? d : -d;
+  });
+
+  // The header link for a column: flips the direction if it is already sorted
+  // by that column, and keeps the month and the search term.
+  function sortHref(col: string) {
+    const next = sort === col && dir === "asc" ? "desc" : "asc";
+    const p = new URLSearchParams();
+    p.set("month", month);
+    if (q) p.set("q", q);
+    p.set("sort", col);
+    p.set("dir", next);
+    return `/orders?${p.toString()}`;
+  }
+
+  function SortHead({ col, label, className }: { col: string; label: string; className?: string }) {
+    const active = sort === col;
+    return (
+      <TableHead className={className}>
+        <Link
+          href={sortHref(col)}
+          aria-label={`Sort by ${label}`}
+          className="inline-flex items-center gap-1 hover:no-underline"
+        >
+          {label}
+          <span aria-hidden="true">{active ? (dir === "asc" ? "↑" : "↓") : "↕"}</span>
+        </Link>
+      </TableHead>
+    );
+  }
 
   return (
     <>
@@ -104,6 +150,11 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
             icon={SearchX}
             title={`Nothing matches “${q}”`}
             body="Try a person's name, or the name of a mess."
+            action={
+              <Button asChild variant="outline">
+                <Link href={`/orders?month=${month}`}>Clear search</Link>
+              </Button>
+            }
           />
         ) : (
           <EmptyState
@@ -124,17 +175,17 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Mess</TableHead>
+                  <SortHead col="date" label="Date" />
+                  <SortHead col="mess" label="Mess" />
                   <TableHead>Portion</TableHead>
-                  <TableHead className="text-right">Price</TableHead>
+                  <SortHead col="price" label="Price" className="text-right" />
                   <TableHead>Split between</TableHead>
                   <TableHead>Logged by</TableHead>
                   <TableHead />
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filtered.map((o) => (
+                {sorted.map((o) => (
                   <TableRow key={o.id}>
                     <TableCell>{prettyDate(o.order_date)}</TableCell>
                     <TableCell>{o.messes?.name ?? "—"}</TableCell>
@@ -175,7 +226,7 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
 
           {/* Mobile: cards */}
           <div className="md:hidden">
-            {filtered.map((o) => (
+            {sorted.map((o) => (
               <Card key={o.id} className="mb-[18px] px-4 py-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-sm text-muted-foreground">{prettyDate(o.order_date)}</span>

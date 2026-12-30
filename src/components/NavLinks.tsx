@@ -29,6 +29,7 @@ export default function NavLinks({ isAdmin }: { isAdmin: boolean }) {
     { href: "/messes", label: "Messes", desktopOnly: true },
     // Not in the bottom tab bar, so it stays reachable on a phone.
     ...(isAdmin ? [{ href: "/members", label: "Members", desktopOnly: false }] : []),
+    { href: "/settings", label: "Settings", desktopOnly: false },
   ];
 
   return (

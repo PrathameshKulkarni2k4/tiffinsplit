@@ -4,7 +4,6 @@ import { getMonthOrders, currentMonthLabel } from "@/lib/data";
 import { perPerson, grandTotal } from "@/lib/aggregate";
 import { money, prettyMonth } from "@/lib/format";
 import MonthPicker from "@/components/MonthPicker";
-import DensityToggle from "@/components/DensityToggle";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import PageHeader from "@/components/PageHeader";
@@ -75,10 +74,6 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
         ))}
       </nav>
 
-      <div className="mt-8 flex items-center gap-3 text-sm text-muted-foreground">
-        <span>Table density</span>
-        <DensityToggle />
-      </div>
     </>
   );
 }

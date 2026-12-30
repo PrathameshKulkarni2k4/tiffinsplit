@@ -6,6 +6,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import Nav from "@/components/Nav";
 import GlassRefraction from "@/components/GlassRefraction";
+import Shortcuts from "@/components/Shortcuts";
 import AxeDev from "@/components/AxeDev";
 import FlashToast from "@/components/FlashToast";
 import { ToastProvider } from "@/components/ui/toast";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <Nav />
         <GlassRefraction />
+        <Shortcuts />
         {/* Page shell: 960px wide, widening to 1080px on desktop, with extra
             bottom padding on mobile to clear the fixed tab bar.
 
