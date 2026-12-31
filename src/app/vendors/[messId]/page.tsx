@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, ReceiptText } from "lucide-react";
-import { getMonthOrders, getMesses, currentMonthLabel } from "@/lib/data";
+import { getMonthOrders, getMesses, getMembers, nameMap, currentMonthLabel } from "@/lib/data";
 import { tiffinCounts } from "@/lib/aggregate";
-import { money, prettyDate, prettyMonth } from "@/lib/format";
+import { portionLabel, portionVariant } from "@/lib/portion";
+import { money, prettyMonth } from "@/lib/format";
 import MonthPicker from "@/components/MonthPicker";
+import MessDayRows, { type MessDayOrder, type MessDayRow } from "@/components/MessDayRows";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   Table,
-  TableBody,
-  TableCell,
   TableFooter,
   TableHead,
   TableHeader,
@@ -30,7 +30,12 @@ export default async function MessTiffinsPage({
   searchParams?: SearchParams;
 }) {
   const month = typeof searchParams?.month === "string" ? searchParams.month : currentMonthLabel();
-  const [orders, messes] = await Promise.all([getMonthOrders(month), getMesses(false)]);
+  const [orders, messes, members] = await Promise.all([
+    getMonthOrders(month),
+    getMesses(false),
+    getMembers(),
+  ]);
+  const names = nameMap(members);
 
   const mess = messes.find((m) => m.id === params.messId);
   if (!mess) notFound();
@@ -38,18 +43,35 @@ export default async function MessTiffinsPage({
   // One row per day we ate from this mess. Days with nothing are left out on
   // purpose - the question this page answers is "when did we eat, and how
   // much", not "what did the whole month look like".
-  const byDay = new Map<string, { fulls: number; halves: number; amount: number }>();
+  //
+  // Each day also carries its orders, so tapping the day can say who ate it.
+  // An order is kept whole rather than flattened into one people list: two
+  // orders on the same day are two separate splits, and merging them would
+  // make one person's two shares read as a single amount.
+  const byDay = new Map<
+    string,
+    { fulls: number; halves: number; amount: number; orders: MessDayOrder[] }
+  >();
   for (const o of orders) {
     if (o.mess_id !== params.messId) continue;
     const c = tiffinCounts(o);
-    const day = byDay.get(o.order_date) ?? { fulls: 0, halves: 0, amount: 0 };
+    const day = byDay.get(o.order_date) ?? { fulls: 0, halves: 0, amount: 0, orders: [] };
     day.fulls += c.fulls;
     day.halves += c.halves;
     day.amount = Math.round((day.amount + Number(o.unit_price)) * 100) / 100;
+    day.orders.push({
+      portion: portionLabel(o),
+      variant: portionVariant(o.tiffin_type),
+      amount: Number(o.unit_price),
+      people: (o.order_shares ?? [])
+        .map((s) => ({ name: names[s.user_id] ?? "—", share: Number(s.share_amount) }))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    });
     byDay.set(o.order_date, day);
   }
 
   const days = [...byDay.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  const rows: MessDayRow[] = days.map(([date, d]) => ({ date, ...d }));
   const totalFulls = days.reduce((s, [, d]) => s + d.fulls, 0);
   const totalHalves = days.reduce((s, [, d]) => s + d.halves, 0);
   const totalAmount = days.reduce((s, [, d]) => s + d.amount, 0);
@@ -93,16 +115,7 @@ export default async function MessTiffinsPage({
                 <TableHead className="text-right">Amount</TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody>
-              {days.map(([date, d]) => (
-                <TableRow key={date}>
-                  <TableCell>{prettyDate(date)}</TableCell>
-                  <TableCell className="text-right tabular-nums">{d.fulls}</TableCell>
-                  <TableCell className="text-right tabular-nums">{d.halves}</TableCell>
-                  <TableCell className="text-right tabular-nums">{money(d.amount)}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
+            <MessDayRows rows={rows} />
             <TableFooter>
               <TableRow>
                 <TableHead>Total</TableHead>
