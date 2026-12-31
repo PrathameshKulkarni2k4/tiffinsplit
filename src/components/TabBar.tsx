@@ -161,7 +161,10 @@ export default function TabBar() {
         <span
           aria-hidden="true"
           className={cn(
-            "tab-lens pointer-events-none absolute -bottom-1 -top-1 rounded-[28px]",
+            // Concentric radius: the bar is 28px with the lens inset 6px
+            // (px-1.5), so the lens corner is 28 - 6 = 22px. A 28px lens
+            // inside a 28px bar sat slightly inside the bar's corner.
+            "tab-lens pointer-events-none absolute -bottom-1 -top-1 rounded-[22px]",
             drag
               ? "transition-none"
               : "transition-[left,width,transform] duration-200 ease-out",
