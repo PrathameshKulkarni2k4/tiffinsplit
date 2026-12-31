@@ -142,6 +142,9 @@ export default function TabBar() {
   }
 
   return (
+    // Centred and capped at 360px: at full width the five tabs were ~130px wide
+    // and 54px tall, so each tab - and the resting lens - read as a short wide
+    // strip. At 360 the tab is ~70x54.
     <nav
       ref={nav}
       id="tab-bar"
@@ -154,7 +157,7 @@ export default function TabBar() {
         setUnder(-1);
         settle();
       }}
-      className="chrome-glass fixed inset-x-3 bottom-3 z-20 flex touch-none select-none rounded-[28px] border px-1.5 pt-1 shadow-lift md:hidden"
+      className="chrome-glass fixed bottom-3 left-1/2 z-20 flex w-[calc(100%-24px)] max-w-[360px] -translate-x-1/2 touch-none select-none rounded-[28px] border px-1.5 pt-1 shadow-lift md:hidden"
       style={{ paddingBottom: "calc(4px + env(safe-area-inset-bottom, 0px))" }}
     >
       {lens && (

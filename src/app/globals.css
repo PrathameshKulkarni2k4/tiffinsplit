@@ -465,7 +465,7 @@ h2 {
   pointer-events: none;
   background: radial-gradient(
     120% 70% at 25% 0%,
-    hsl(var(--ui-card-foreground) / 0.07),
+    hsl(var(--ui-card-foreground) / 0.10),
     transparent 55%
   );
 }
@@ -586,7 +586,7 @@ h2 {
   background: linear-gradient(
     90deg,
     transparent,
-    hsl(var(--ui-card-foreground) / 0.07),
+    hsl(var(--ui-card-foreground) / 0.10),
     transparent
   );
   animation: skeleton-shimmer 1.6s var(--ease) infinite;

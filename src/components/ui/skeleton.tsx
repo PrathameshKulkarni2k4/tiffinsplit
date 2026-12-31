@@ -45,16 +45,21 @@ export function PageHeaderSkeleton({ controls = 1 }: { controls?: number }) {
 }
 
 /** A stack of cards, each with a name on the left and an amount on the right. */
+// Widths vary row to row - a list where every block is the same width reads as
+// a printed pattern, not as content that is on its way.
+const NAME_W = ["w-[140px]", "w-[120px]", "w-[150px]", "w-[130px]", "w-[110px]", "w-[145px]"];
+const SUB_W = ["w-[190px]", "w-[160px]", "w-[200px]", "w-[170px]", "w-[150px]", "w-[185px]"];
+
 export function CardListSkeleton({ rows = 5 }: { rows?: number }) {
   return (
     <div className="space-y-[18px]">
       {Array.from({ length: rows }).map((_, i) => (
         <div key={i} className="rounded-2xl border bg-card px-5 py-[18px]">
           <div className="flex items-center justify-between gap-3">
-            <Skeleton className="h-[18px] w-[140px]" />
+            <Skeleton className={cn("h-[18px]", NAME_W[i % NAME_W.length])} />
             <Skeleton className="h-[18px] w-[76px]" />
           </div>
-          <Skeleton className="mt-3 h-[14px] w-[190px]" />
+          <Skeleton className={cn("mt-3 h-[14px]", SUB_W[i % SUB_W.length])} />
         </div>
       ))}
     </div>
