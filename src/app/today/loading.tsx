@@ -7,7 +7,7 @@ import { PageHeaderSkeleton, Skeleton } from "@/components/ui/skeleton";
 export default function Loading() {
   return (
     <>
-      <PageHeaderSkeleton control={false} />
+      <PageHeaderSkeleton controls={0} />
 
       {/* Date field */}
       <Skeleton className="mb-4 h-[52px] w-full rounded-2xl" />

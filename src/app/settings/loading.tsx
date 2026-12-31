@@ -4,7 +4,7 @@ import { PageHeaderSkeleton, Skeleton } from "@/components/ui/skeleton";
 export default function Loading() {
   return (
     <>
-      <PageHeaderSkeleton control={false} />
+      <PageHeaderSkeleton controls={0} />
       <div className="divide-y rounded-2xl border bg-card px-5 py-[18px]">
         {[0, 1].map((i) => (
           <div key={i} className="flex items-center justify-between gap-4 py-3">

@@ -6,7 +6,7 @@ import { PageHeaderSkeleton, Skeleton } from "@/components/ui/skeleton";
 export default function Loading() {
   return (
     <>
-      <PageHeaderSkeleton />
+      <PageHeaderSkeleton controls={2} />
       <div className="rounded-2xl border bg-card px-5 py-[18px]">
         <Skeleton className="h-[11px] w-[120px]" />
         <Skeleton className="mt-2.5 h-[36px] w-[180px]" />

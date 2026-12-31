@@ -21,15 +21,25 @@ export function Skeleton({ className }: { className?: string }) {
   return <div aria-hidden="true" className={cn("skeleton rounded-xl", className)} />;
 }
 
-/** Title, subtitle, and a control on the right - the shape every page opens with. */
-export function PageHeaderSkeleton({ control = true }: { control?: boolean }) {
+/**
+ * Title, subtitle, and the controls on the right - the shape every page opens
+ * with. `controls` is how many: the dashboard and Orders have two (the month
+ * picker and a button), the rest have one, some have none.
+ */
+export function PageHeaderSkeleton({ controls = 1 }: { controls?: number }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <Skeleton className="h-[34px] w-[180px]" />
-        <Skeleton className="mt-2.5 h-[15px] w-[220px]" />
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <div className="min-w-0">
+        <Skeleton className="h-[38px] w-[180px]" />
+        <Skeleton className="mt-2 h-[16px] w-[220px]" />
       </div>
-      {control && <Skeleton className="h-11 w-full sm:h-10 sm:w-[160px]" />}
+      {controls > 0 && (
+        <div className="flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:items-center">
+          {Array.from({ length: controls }).map((_, i) => (
+            <Skeleton key={i} className="h-11 w-full sm:h-10 sm:w-[160px]" />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
