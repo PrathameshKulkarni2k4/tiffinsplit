@@ -1,62 +1,42 @@
 import Link from "next/link";
 import { getSessionUser } from "@/lib/auth";
-import {
-  getMonthOrders,
-  getMembers,
-  getMonthsSummary,
-  nameMap,
-  currentMonthLabel,
-} from "@/lib/data";
+import { getMonthOrders, currentMonthLabel } from "@/lib/data";
 import { perPerson, grandTotal } from "@/lib/aggregate";
-import { money, prettyMonth, prettyDate } from "@/lib/format";
+import { money, prettyMonth } from "@/lib/format";
 import MonthPicker from "@/components/MonthPicker";
+import DensityToggle from "@/components/DensityToggle";
 import { Button } from "@/components/ui/button";
-import { portionLabel, portionVariant } from "@/lib/portion";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 
 type SearchParams = { month?: string };
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <Card className="px-[18px] py-4">
-      <div className="text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-muted-foreground">
-        {label}
-      </div>
-      {/* The number is the point of the card, so it gets the display treatment:
-          mono, tight tracking, and enough size to read at arm's length. */}
-      <div className="fig mt-2 text-[1.75rem] font-semibold leading-none tracking-tight">
-        {value}
-      </div>
-    </Card>
-  );
-}
-
 export const metadata = { title: "Dashboard" };
+
+/**
+ * The landing screen answers one question: what do I owe this month?
+ *
+ * It used to show four destinations at once - the dues, the bills table, a
+ * month-by-month table and recent orders - which meant the first screen of the
+ * app repeated three screens that already existed one tab away. A first-time
+ * visitor had to work out what to read.
+ *
+ * Now: one number, one action, and links to the screens that hold the rest.
+ */
+const LINKS = [
+  { href: "/bills", label: "Everyone's dues", hint: "What each person owes" },
+  { href: "/orders", label: "Orders", hint: "Every tiffin logged" },
+  { href: "/vendors", label: "Messes owed", hint: "Totals per mess" },
+  { href: "/months", label: "Month by month", hint: "This month against the last" },
+];
 
 export default async function DashboardPage({ searchParams }: { searchParams?: SearchParams }) {
   const user = await getSessionUser();
   const month = typeof searchParams?.month === "string" ? searchParams.month : currentMonthLabel();
 
-  const [orders, members, summary] = await Promise.all([
-    getMonthOrders(month),
-    getMembers(),
-    getMonthsSummary(6),
-  ]);
-  const names = nameMap(members);
-
+  const orders = await getMonthOrders(month);
   const dues = perPerson(orders);
   const total = grandTotal(orders);
   const mine = user ? dues[user.id] ?? 0 : 0;
-  const recent = orders.slice(0, 6);
 
   return (
     <>
@@ -73,108 +53,37 @@ export default async function DashboardPage({ searchParams }: { searchParams?: S
         </div>
       </div>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3.5">
-        <Stat label="My dues this month" value={money(mine)} />
-        <Stat label="Group total" value={money(total)} />
-        <Stat label="Orders logged" value={String(orders.length)} />
+      <Card className="px-5 py-[18px]">
+        <div className="text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-muted-foreground">
+          My dues this month
+        </div>
+        <div className="fig mt-2 text-[2.25rem] font-semibold leading-none tracking-tight">
+          {money(mine)}
+        </div>
+        <div className="mt-2.5 text-sm text-muted-foreground">
+          Group total <span className="fig font-medium text-foreground">{money(total)}</span>
+          {" · "}
+          {orders.length} {orders.length === 1 ? "order" : "orders"} logged
+        </div>
+      </Card>
+
+      <nav aria-label="Go to" className="mt-4 grid grid-cols-2 gap-2.5">
+        {LINKS.map((l) => (
+          <Link
+            key={l.href}
+            href={`${l.href}?month=${month}`}
+            className="rounded-xl border bg-card px-4 py-3 text-foreground no-underline shadow-card transition-colors hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
+          >
+            <span className="block font-semibold">{l.label}</span>
+            <span className="mt-0.5 block text-sm text-muted-foreground">{l.hint}</span>
+          </Link>
+        ))}
+      </nav>
+
+      <div className="mt-7 flex items-center gap-3 border-t pt-4 text-sm text-muted-foreground">
+        <span>Table density</span>
+        <DensityToggle />
       </div>
-
-      <div className="lg:mt-7 lg:grid lg:grid-cols-2 lg:gap-x-5">
-        <section>
-          <h2 className="lg:mt-0">Everyone this month</h2>
-          <Card className="overflow-hidden">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Member</TableHead>
-                  <TableHead className="text-right">Dues</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {members.map((m) => (
-                  <TableRow key={m.id}>
-                    <TableCell>
-                      {names[m.id]}
-                      {m.id === user?.id ? " (you)" : ""}
-                    </TableCell>
-                    <TableCell className="text-right font-semibold tabular-nums">
-                      {money(dues[m.id] ?? 0)}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Card>
-        </section>
-
-        <section>
-          <h2>Month by month</h2>
-          <Card className="overflow-hidden">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Month</TableHead>
-                  <TableHead className="text-right">Orders</TableHead>
-                  <TableHead className="text-right">Group total</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {summary.map((s) => (
-                  <TableRow key={s.month}>
-                    <TableCell>
-                      <Link href={`/?month=${s.month}`} className="inline-block py-1">
-                        {prettyMonth(s.month)}
-                      </Link>
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">{s.orders}</TableCell>
-                    <TableCell className="text-right font-semibold tabular-nums">
-                      {money(s.total)}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Card>
-        </section>
-      </div>
-
-      <h2>Recent orders</h2>
-      {recent.length === 0 ? (
-        <Card className="px-5 py-[18px]">
-          <p className="m-0 text-sm text-muted-foreground">
-            No orders in this month. <Link href="/orders/new" className="underline">Log a tiffin.</Link>
-          </p>
-        </Card>
-      ) : (
-        <Card className="overflow-hidden">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Date</TableHead>
-                <TableHead>Mess</TableHead>
-                <TableHead>Portion</TableHead>
-                <TableHead className="text-right">Price</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {recent.map((o) => (
-                <TableRow key={o.id}>
-                  <TableCell>{prettyDate(o.order_date)}</TableCell>
-                  <TableCell>{o.messes?.name ?? "—"}</TableCell>
-                  <TableCell>
-                    <Badge variant={portionVariant(o.tiffin_type)}>
-                      {portionLabel(o)}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right font-semibold tabular-nums">
-                    {money(o.unit_price)}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Card>
-      )}
     </>
   );
 }

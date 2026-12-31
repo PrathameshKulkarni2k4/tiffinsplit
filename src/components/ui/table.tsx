@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
  */
 const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
-    <div className="relative w-full overflow-x-auto">
+    <div className="relative w-full overflow-x-auto md:overflow-x-clip">
       <table
         ref={ref}
         className={cn("w-full caption-bottom text-sm tabular-nums", className)}
@@ -27,7 +27,17 @@ const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn("[&_tr]:border-b", className)} {...props} />
+  <thead
+    ref={ref}
+    // Sticky on desktop only. On a phone the tables scroll sideways, and a
+    // scroll container is exactly what stops position:sticky from working -
+    // so sticky there would cost the horizontal scroll for nothing.
+    className={cn(
+      "[&_tr]:border-b md:sticky md:top-16 md:z-10 md:bg-card",
+      className,
+    )}
+    {...props}
+  />
 ));
 TableHeader.displayName = "TableHeader";
 

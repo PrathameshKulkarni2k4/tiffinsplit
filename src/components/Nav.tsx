@@ -14,7 +14,7 @@ export default async function Nav() {
 
   return (
     <>
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b bg-card px-[18px] py-1.5">
+      <header className="chrome-glass sticky top-2 z-10 mx-3 flex h-14 items-center justify-between gap-3 rounded-2xl border px-[18px] shadow-card">
         <Link
           href="/"
           className="inline-block py-2 text-[1.1rem] font-bold tracking-tight text-foreground hover:no-underline"

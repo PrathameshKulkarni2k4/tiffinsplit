@@ -78,27 +78,47 @@
    The ground is warm (hue 30) rather than neutral grey, so switching to
    dark does not change the app's temperature - only its light level.
    ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------
+   Dark.
+
+   The old dark was warm brown (#16120e background, #1e1914 card,
+   #43382d border). Brown on brown reads muddy - and under the glass
+   chrome it goes muddy twice, because the blur mixes the same warm tones
+   into itself.
+
+   This is GitHub's dark ladder instead, which is cool blue-grey and is
+   the reference the user already likes:
+
+     canvas   #0d1117    subtle  #161b22    muted  #21262d
+     border   #30363d    fg      #e6edf3    muted-fg #8b949e
+
+   The teal is kept as the brand accent - it reads well on a cool ground,
+   which is why it was never the problem.
+
+   Monochrome's dark is the other reference: a neutral near-black ladder
+   (#000 -> #0c0c0c -> #151515 -> #1e1e1e -> #262626). Same idea, no hue.
+   ------------------------------------------------------------------ */
 .dark {
   color-scheme: dark;
 
-  --ui-background: 30 22.2% 7.1%;
-  --ui-foreground: 35 35.3% 93.3%;
-  --ui-card: 30 20% 9.8%;
-  --ui-card-foreground: 35 35.3% 93.3%;
-  --ui-popover: 30 20% 11%;
-  --ui-popover-foreground: 35 35.3% 93.3%;
+  --ui-background: 215 28% 7%;
+  --ui-foreground: 210 17% 93%;
+  --ui-card: 215 21% 11%;
+  --ui-card-foreground: 210 17% 93%;
+  --ui-popover: 215 21% 13%;
+  --ui-popover-foreground: 210 17% 93%;
   --ui-primary: 170.6 76.9% 64.3%;
   --ui-primary-foreground: 172.5 76.9% 10.2%;
-  --ui-secondary: 30 18% 15%;
+  --ui-secondary: 215 19% 15%;
   --ui-secondary-foreground: 167.9 53.3% 67.3%;
-  --ui-muted: 30 18% 15%;
-  --ui-muted-foreground: 31.8 9.3% 64.1%;
-  --ui-accent: 169.1 47.8% 13.5%;
+  --ui-muted: 215 19% 15%;
+  --ui-muted-foreground: 215 8% 58%;
+  --ui-accent: 215 19% 15%;
   --ui-accent-foreground: 167.9 53.3% 67.3%;
   --ui-destructive: 0 90.2% 75.9%;
   --ui-destructive-foreground: 0 60% 10%;
-  --ui-border: 30 20% 22%;
-  --ui-input: 30 20% 22%;
+  --ui-border: 215 14% 21%;
+  --ui-input: 215 14% 21%;
   --ui-ring: 170.6 76.9% 64.3%;
   --ui-good: 140.3 67.7% 62.4%;
   --ui-warn: 42.1 89.1% 63.9%;
@@ -128,8 +148,8 @@
 }
 
 .dark {
-  --bg: #16120e;
-  --ink: #f4efe8;
+  --bg: #0d1117;
+  --ink: #e6edf3;
   --brand: #5eead4;
 }
 
@@ -386,4 +406,67 @@ h2 {
   @page {
     margin: 14mm;
   }
+}
+
+/* ------------------------------------------------------------------
+   Compact density.
+
+   Toggled from the header and remembered per browser. Only the table rows
+   change - cell padding and header height. Everything else keeps its rhythm,
+   so the screen still reads as the same app, just with more rows on it.
+   ------------------------------------------------------------------ */
+.density-icon-comfortable { display: block; }
+.density-icon-compact { display: none; }
+
+[data-density="compact"] .density-icon-comfortable { display: none; }
+[data-density="compact"] .density-icon-compact { display: block; }
+
+[data-density="compact"] td {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+[data-density="compact"] th {
+  height: 2rem;
+}
+
+/* ------------------------------------------------------------------
+   Chrome glass.
+
+   Modelled on Monochrome's "Liquid Glass" - an Android AGSL shader: a
+   physically based lens with Fresnel rim lighting. The web has no AGSL, so
+   this is the CSS approximation of the same three parts:
+
+     the frosted fill   backdrop-filter: blur + saturate
+     the rim light      a hairline inset highlight on the lit edge
+     the glass body     a slightly translucent card colour
+
+   On the chrome only - the app bar and the tab bar, because content scrolls
+   under them. An amount is never read through a blur.
+   ------------------------------------------------------------------ */
+.chrome-glass {
+  background: hsl(var(--ui-card) / 0.72);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  /* The rim: a bright hairline on the top edge and a dim one on the bottom -
+     the same lit-edge / far-edge pairing the Fresnel term gives. */
+  box-shadow:
+    inset 0 1px 0 0 hsl(var(--ui-card-foreground) / 0.10),
+    inset 0 -1px 0 0 hsl(var(--ui-card-foreground) / 0.04);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .chrome-glass {
+    background: hsl(var(--ui-card));
+  }
+}
+
+/* The tab lens - what moves under your finger. iOS 26 has a glass droplet that
+   tracks the drag; this is the same idea in CSS: a translucent pill with a lit
+   rim, sitting on the glass bar. */
+.tab-lens {
+  background: hsl(var(--ui-accent) / 0.92);
+  box-shadow:
+    inset 0 1px 0 0 hsl(var(--ui-accent-foreground) / 0.16),
+    0 1px 6px hsl(var(--ui-foreground) / 0.08);
 }

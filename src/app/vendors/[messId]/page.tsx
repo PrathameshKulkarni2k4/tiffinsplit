@@ -85,7 +85,7 @@ export default async function MessTiffinsPage({
           }
         />
       ) : (
-        <Card className="overflow-hidden">
+        <Card className="overflow-hidden md:overflow-clip">
           <Table>
             <TableHeader>
               <TableRow>

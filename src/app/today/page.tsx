@@ -84,6 +84,18 @@ export default async function TodayPage() {
     if (rebuilt) usualByMess[m] = keepOwnPeople(rebuilt, lastMess);
   }
 
+  // Which mess the form should open on.
+  //
+  // `getMesses` returns active messes sorted by NAME, so the first one is
+  // whichever sorts first alphabetically - not the one the group actually eats
+  // from. The usual crowd was being rebuilt correctly, but for Krishna Mess
+  // while the group eats at Sonavane, so the names pre-ticked were always
+  // somebody else's.
+  //
+  // Object key order is insertion order, and `recent` is newest-first, so the
+  // first key is the mess with the most recent order.
+  const defaultMessId = Object.keys(newestBatchForMess)[0] ?? messes[0]?.id ?? "";
+
   return (
     <>
       <h1>Today</h1>
@@ -92,6 +104,7 @@ export default async function TodayPage() {
         members={members}
         loggedMessesByDate={loggedMessesByDate}
         usualByMess={usualByMess}
+        defaultMessId={defaultMessId}
       />
     </>
   );

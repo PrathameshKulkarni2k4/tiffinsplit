@@ -43,11 +43,14 @@ export default function TodayForm({
   members,
   loggedMessesByDate,
   usualByMess,
+  defaultMessId,
 }: {
   messes: Mess[];
   members: AppUser[];
   loggedMessesByDate: Record<string, string[]>;
   usualByMess: Record<string, TodayGroup>;
+  /** The mess the group most recently ate from. */
+  defaultMessId: string;
 }) {
   // Nobody eats from two messes in a day. The page already assigns each person
   // to the mess they last ate from, so a mess's own crowd never overlaps - but
@@ -71,7 +74,7 @@ export default function TodayForm({
 
   // The form's starting point, in one place so the initial state and Reset
   // cannot drift apart.
-  const startingGroups = (): TodayGroup[] => [usualFor(messes[0]?.id ?? "")];
+  const startingGroups = (): TodayGroup[] => [usualFor(defaultMessId || (messes[0]?.id ?? ""))];
 
   const [date, setDate] = useState(todayISO());
   const [allowDuplicate, setAllowDuplicate] = useState(false);

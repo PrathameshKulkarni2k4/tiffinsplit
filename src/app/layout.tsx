@@ -47,7 +47,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html:
               "(function(){try{var t=localStorage.getItem('tiffinsplit-theme');" +
               "var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;" +
-              "if(d)document.documentElement.classList.add('dark')}catch(e){}})()",
+              "if(d)document.documentElement.classList.add('dark');" +
+              "var g=localStorage.getItem('tiffinsplit-density');" +
+              "if(g==='compact')document.documentElement.setAttribute('data-density','compact')" +
+              "}catch(e){}})()",
           }}
         />
         <Nav />

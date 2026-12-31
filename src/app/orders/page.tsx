@@ -123,7 +123,7 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
       ) : (
         <>
           {/* Desktop: table */}
-          <Card className="hidden overflow-hidden md:block">
+          <Card className="hidden overflow-hidden md:block md:overflow-clip">
             <Table>
               <TableHeader>
                 <TableRow>
