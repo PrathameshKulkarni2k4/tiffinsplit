@@ -1,27 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import type { AppUser, Mess, OrderWithDetails } from "@/lib/types";
+import { currentMonthLabel, monthRange } from "@/lib/month";
 
-/** Returns the ISO date range (first and last day) for a "YYYY-MM" month. */
-export function monthRange(month?: string) {
-  const now = new Date();
-  const year = month ? Number(month.slice(0, 4)) : now.getFullYear();
-  const mon = month ? Number(month.slice(5, 7)) - 1 : now.getMonth();
-
-  const first = new Date(Date.UTC(year, mon, 1));
-  const last = new Date(Date.UTC(year, mon + 1, 0));
-  const iso = (d: Date) => d.toISOString().slice(0, 10);
-
-  return {
-    start: iso(first),
-    end: iso(last),
-    label: `${year}-${String(mon + 1).padStart(2, "0")}`,
-  };
-}
-
-export function currentMonthLabel() {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-}
+export { currentMonthLabel, monthRange };
 
 /** The last `n` months, newest first, as "YYYY-MM" labels. */
 export function lastNMonths(n: number): string[] {

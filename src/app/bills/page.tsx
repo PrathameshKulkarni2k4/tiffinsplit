@@ -48,10 +48,10 @@ export default async function BillsPage({ searchParams }: { searchParams?: Searc
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1>Bills</h1>
-          <p className="mb-5 text-muted-foreground">What each person owes</p>
+          <p className="text-muted-foreground">What each person owes</p>
         </div>
         <MonthPicker month={month} />
       </div>
