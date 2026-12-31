@@ -33,6 +33,9 @@ const TABS: { href: string; label: string; Icon: LucideIcon }[] = [
  * Tap still works - a press and release on the same tab is a normal Link click.
  * The pointer handlers only take over once the finger has actually moved.
  */
+/** How much wider the lens gets while it is being dragged. */
+const STRETCH = 1.18;
+
 export default function TabBar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -97,29 +100,54 @@ export default function TabBar() {
     moved.current = true;
     setUnder(i);
     // The lens centres on the finger - that is the part that reads as "follows".
-    setLens({ x: e.clientX - rects[i].width / 2 - el.getBoundingClientRect().left, w: rects[i].width });
+    // While dragging the lens stretches horizontally - a blob being pulled -
+    // and stays centred on the finger.
+    const w = rects[i].width * STRETCH;
+    setLens({ x: e.clientX - w / 2 - el.getBoundingClientRect().left, w });
+  }
+
+  // Put the lens back on the active tab. Called when a drag ends somewhere
+  // that is not a tab, or is cancelled - without it the lens stays stranded
+  // wherever the finger left it.
+  function settle() {
+    const el = nav.current;
+    if (!el || activeIndex < 0) return;
+    const rects = tabRects();
+    if (!rects[activeIndex]) return;
+    const base = el.getBoundingClientRect().left;
+    setLens({ x: rects[activeIndex].left - base, w: rects[activeIndex].width });
   }
 
   function onPointerUp(e: React.PointerEvent) {
     if (!drag) return;
+    const el = nav.current;
+    if (!el) return;
     const rects = tabRects();
     const i = indexAt(e.clientX, rects);
     setDrag(false);
     setUnder(-1);
-    // Put it back on the active tab; a push will move it again when the route lands.
-    const el = nav.current;
-    if (el && activeIndex >= 0 && rects[activeIndex]) {
-      setLens({
-        x: rects[activeIndex].left - el.getBoundingClientRect().left,
-        w: rects[activeIndex].width,
-      });
+    if (i < 0) {
+      settle();
+      return;
     }
-    if (i >= 0 && i !== activeIndex) router.push(TABS[i].href);
+
+    // Snap to the tab under the finger, not back to the active one.
+    // Resetting to the active tab here was the jitter: the lens animated back,
+    // then the route landed and the effect moved it forward again - a visible
+    // back-and-forth.
+    const base = el.getBoundingClientRect().left;
+    setLens({ x: rects[i].left - base, w: rects[i].width });
+
+    if (i !== activeIndex) router.push(TABS[i].href);
   }
 
   return (
+    // Full width (12px in from each edge) with taller tabs. Capping the bar at
+    // 360px made it a small pill lost in the middle of the screen; the way to
+    // stop a tab looking short is to make it taller, not to squeeze the bar.
     <nav
       ref={nav}
+      id="tab-bar"
       aria-label="Main"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -127,18 +155,30 @@ export default function TabBar() {
       onPointerCancel={() => {
         setDrag(false);
         setUnder(-1);
+        settle();
       }}
-      className="chrome-glass fixed inset-x-3 bottom-3 z-20 flex touch-none select-none rounded-2xl border px-1.5 pt-1 shadow-lift md:hidden"
+      className="chrome-glass fixed bottom-3 left-1/2 z-20 flex w-[calc(100%-24px)] -translate-x-1/2 touch-none select-none rounded-[28px] border px-1.5 pt-1 shadow-lift md:hidden"
       style={{ paddingBottom: "calc(4px + env(safe-area-inset-bottom, 0px))" }}
     >
       {lens && (
         <span
           aria-hidden="true"
           className={cn(
-            "tab-lens pointer-events-none absolute bottom-1 top-1 rounded-xl",
-            drag ? "transition-none" : "transition-[left,width] duration-200 ease-out",
+            // Concentric radius: the bar is 28px with the lens inset 6px
+            // (px-1.5), so the lens corner is 28 - 6 = 22px. A 28px lens
+            // inside a 28px bar sat slightly inside the bar's corner.
+            "tab-lens pointer-events-none absolute -bottom-1 -top-1 rounded-[22px]",
+            drag
+              ? "transition-none"
+              : "transition-[left,width,transform] duration-200 ease-out",
           )}
-          style={{ left: lens.x, width: lens.w }}
+          style={{
+            left: lens.x,
+            width: lens.w,
+            // The press swell: the glass grows under the finger, like a drop
+            // landing, and settles when it is let go.
+            transform: drag ? "scale(1.1)" : "scale(1)",
+          }}
         />
       )}
 
@@ -157,8 +197,8 @@ export default function TabBar() {
               if (moved.current) e.preventDefault();
             }}
             className={cn(
-              "relative z-10 flex min-h-[54px] flex-1 flex-col items-center justify-center gap-[3px] rounded-xl px-0.5 py-1.5 text-[0.7rem] font-semibold leading-none transition-colors hover:no-underline",
-              active || lit ? "text-accent-foreground" : "text-muted-foreground",
+              "relative z-10 flex min-h-[60px] flex-1 flex-col items-center justify-center gap-[3px] rounded-full px-0.5 py-1.5 text-[0.7rem] font-semibold leading-none transition-colors hover:no-underline",
+              active || lit ? "text-foreground" : "text-muted-foreground",
             )}
           >
             <Icon

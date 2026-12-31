@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { splitEqually } from "@/lib/billing";
@@ -95,6 +96,26 @@ export async function deleteOrder(formData: FormData) {
   const id = String(formData.get("id") || "");
   if (!id) throw new Error("Missing order id.");
 
+  // Remember the row before it goes, so the toast can offer Undo. It is kept
+  // in a short-lived httpOnly cookie - never in the URL, where it would show
+  // up in history and in anything the link is pasted into.
+  const { data: order } = await supabase
+    .from("orders")
+    .select(
+      "id, order_date, mess_id, tiffin_type, unit_price, notes, created_by, batch_id, full_qty, half_qty, order_shares(user_id, share_amount)",
+    )
+    .eq("id", id)
+    .single();
+
+  if (order) {
+    cookies().set("ts-deleted-order", JSON.stringify(order), {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 15,
+    });
+  }
+
   const { error } = await supabase.from("orders").delete().eq("id", id);
   if (error) throw new Error(error.message);
 
@@ -102,6 +123,51 @@ export async function deleteOrder(formData: FormData) {
   // Deleting used to leave no trace on screen at all - the row simply vanished.
   // Now the redirect carries the confirmation back.
   redirect("/orders?deleted=1");
+}
+
+/** Put back the order that deleteOrder just removed. */
+export async function restoreOrder() {
+  const supabase = createClient();
+  const raw = cookies().get("ts-deleted-order")?.value;
+  if (!raw) redirect("/orders");
+
+  let o: Record<string, unknown>;
+  try {
+    o = JSON.parse(raw);
+  } catch {
+    redirect("/orders");
+  }
+
+  const shares = (o.order_shares ?? []) as { user_id: string; share_amount: number }[];
+
+  // Same single transaction the log path uses, so the order and its shares
+  // come back together or not at all.
+  const { error } = await supabase.rpc("log_orders", {
+    p_orders: [
+      {
+        id: o.id,
+        order_date: o.order_date,
+        mess_id: o.mess_id,
+        tiffin_type: o.tiffin_type,
+        unit_price: o.unit_price,
+        created_by: o.created_by,
+        batch_id: o.batch_id,
+        notes: o.notes,
+        full_qty: o.full_qty,
+        half_qty: o.half_qty,
+      },
+    ],
+    p_shares: shares.map((s) => ({
+      order_id: o.id,
+      user_id: s.user_id,
+      share_amount: s.share_amount,
+    })),
+  });
+  if (error) throw new Error(error.message);
+
+  cookies().delete("ts-deleted-order");
+  revalidateAll();
+  redirect("/orders?undone=1");
 }
 
 /** Undo a whole "Confirm today's lunch" batch. */

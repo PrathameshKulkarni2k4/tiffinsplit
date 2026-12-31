@@ -99,7 +99,7 @@ function ToastRow({ toast, onClose }: { toast: Toast; onClose: () => void }) {
     <div
       role="status"
       className={cn(
-        "toast-in pointer-events-auto flex w-full max-w-[420px] items-center gap-3 rounded-xl border px-4 py-3 shadow-lift",
+        "toast-in pointer-events-auto flex w-full max-w-[420px] items-center gap-3 rounded-2xl border px-4 py-3 shadow-lift",
         toast.variant === "error"
           ? "border-destructive/30 bg-card text-foreground"
           : "border-border bg-card text-foreground",
@@ -121,7 +121,7 @@ function ToastRow({ toast, onClose }: { toast: Toast; onClose: () => void }) {
         type="button"
         onClick={onClose}
         aria-label="Dismiss"
-        className="-mr-1 grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+        className="-mr-1 grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-xl border-0 bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
       >
         <X className="h-3.5 w-3.5" aria-hidden="true" />
       </button>

@@ -19,15 +19,18 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import PageHeader from "@/components/PageHeader";
 
 // Names this page in the browser tab. The layout's template appends the app
 // name, so the tab reads "Orders · TiffinSplit".
 export const metadata = { title: "Orders" };
 
-type SearchParams = { month?: string; q?: string };
+type SearchParams = { month?: string; q?: string; sort?: string; dir?: string };
 
+// Quiet by default. As a bordered pill this repeated down every row was the
+// loudest thing on the page - the delete is a rare action, not the row's job.
 const DELETE_CLASS =
-  "border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive";
+  "border-transparent text-destructive hover:bg-destructive/10 hover:text-destructive";
 
 function Portion({ order }: { order: { tiffin_type: string; full_qty: number | null; half_qty: number | null } }) {
   return <Badge variant={portionVariant(order.tiffin_type)}>{portionLabel(order)}</Badge>;
@@ -62,20 +65,60 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
       )
     : orders;
 
+  // Sort. Date-desc is the default and stays the default - the rule is that a
+  // sortable table must always be sorted by something, never left unordered.
+  const sort =
+    searchParams?.sort === "mess" || searchParams?.sort === "price"
+      ? searchParams.sort
+      : "date";
+  const dir = searchParams?.dir === "asc" ? "asc" : "desc";
+
+  const sorted = [...filtered].sort((a, b) => {
+    const d =
+      sort === "price"
+        ? a.unit_price - b.unit_price
+        : sort === "mess"
+          ? (a.messes?.name ?? "").localeCompare(b.messes?.name ?? "")
+          : a.order_date.localeCompare(b.order_date);
+    return dir === "asc" ? d : -d;
+  });
+
+  // The header link for a column: flips the direction if it is already sorted
+  // by that column, and keeps the month and the search term.
+  function sortHref(col: string) {
+    const next = sort === col && dir === "asc" ? "desc" : "asc";
+    const p = new URLSearchParams();
+    p.set("month", month);
+    if (q) p.set("q", q);
+    p.set("sort", col);
+    p.set("dir", next);
+    return `/orders?${p.toString()}`;
+  }
+
+  function SortHead({ col, label, className }: { col: string; label: string; className?: string }) {
+    const active = sort === col;
+    return (
+      <TableHead className={className}>
+        <Link
+          href={sortHref(col)}
+          aria-label={`Sort by ${label}`}
+          className="inline-flex items-center gap-1 hover:no-underline"
+        >
+          {label}
+          <span aria-hidden="true">{active ? (dir === "asc" ? "↑" : "↓") : "↕"}</span>
+        </Link>
+      </TableHead>
+    );
+  }
+
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1>Orders</h1>
-          <p className="text-muted-foreground">Every tiffin logged this month</p>
-        </div>
-        <div className="flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:items-center">
-          <MonthPicker month={month} />
-          <Button asChild>
-            <Link href="/orders/new">+ Log a tiffin</Link>
-          </Button>
-        </div>
-      </div>
+      <PageHeader title="Orders" subtitle="Every tiffin logged this month">
+        <MonthPicker month={month} />
+        <Button asChild>
+          <Link href="/orders/new">+ Log a tiffin</Link>
+        </Button>
+      </PageHeader>
 
       {/* A plain GET form, so search works without JavaScript and the result is
           a URL you can send to someone. The month rides along as a hidden
@@ -89,14 +132,14 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
         <label htmlFor="orders-search" className="mb-1.5 block text-sm font-semibold">
           Search
         </label>
-        <div className="flex items-center gap-2 rounded-md border border-input bg-card px-3 shadow-card transition-colors focus-within:ring-2 focus-within:ring-ring sm:max-w-[320px]">
+        <div className="flex items-center gap-2 rounded-xl border border-input bg-card px-3 shadow-card transition-colors focus-within:ring-2 focus-within:ring-ring sm:max-w-[320px]">
           <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <input
             id="orders-search"
             name="q"
             defaultValue={q}
             placeholder="A person or a mess"
-            className="min-h-[44px] w-full flex-1 border-0 bg-transparent py-2 text-sm text-foreground focus-visible:outline-none sm:min-h-0"
+            className="min-h-[44px] w-full flex-1 border-0 bg-transparent py-2 text-base text-foreground focus-visible:outline-none sm:min-h-0 md:text-sm"
           />
         </div>
       </form>
@@ -107,6 +150,11 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
             icon={SearchX}
             title={`Nothing matches “${q}”`}
             body="Try a person's name, or the name of a mess."
+            action={
+              <Button asChild variant="outline">
+                <Link href={`/orders?month=${month}`}>Clear search</Link>
+              </Button>
+            }
           />
         ) : (
           <EmptyState
@@ -127,17 +175,17 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Mess</TableHead>
+                  <SortHead col="date" label="Date" />
+                  <SortHead col="mess" label="Mess" />
                   <TableHead>Portion</TableHead>
-                  <TableHead className="text-right">Price</TableHead>
+                  <SortHead col="price" label="Price" className="text-right" />
                   <TableHead>Split between</TableHead>
                   <TableHead>Logged by</TableHead>
                   <TableHead />
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filtered.map((o) => (
+                {sorted.map((o) => (
                   <TableRow key={o.id}>
                     <TableCell>{prettyDate(o.order_date)}</TableCell>
                     <TableCell>{o.messes?.name ?? "—"}</TableCell>
@@ -178,7 +226,7 @@ export default async function OrdersPage({ searchParams }: { searchParams?: Sear
 
           {/* Mobile: cards */}
           <div className="md:hidden">
-            {filtered.map((o) => (
+            {sorted.map((o) => (
               <Card key={o.id} className="mb-[18px] px-4 py-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-sm text-muted-foreground">{prettyDate(o.order_date)}</span>

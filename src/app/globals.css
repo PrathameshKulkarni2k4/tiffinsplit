@@ -14,45 +14,40 @@
    --muted, --good and --warn for its own hex values — the same names
    shadcn wants, with incompatible value formats.
    ------------------------------------------------------------------ */
-:root {
-  /* Warm palette. The previous one was cool grey-blue, which is the default
-     every framework ships and the reason the app read as "grayscale plus one
-     blue". These are the same roles, moved to a warm paper ground with a deep
-     teal as the brand - distinctive without being loud, and it keeps the
-     figures the loudest thing on the screen. */
-  --ui-background: 37.5 33.3% 95.3%;
-  --ui-foreground: 26.7 15.8% 11.2%;
-  --ui-card: 0 0% 100%;
-  --ui-card-foreground: 26.7 15.8% 11.2%;
-  --ui-popover: 0 0% 100%;
-  --ui-popover-foreground: 26.7 15.8% 11.2%;
-  --ui-primary: 175.3 77.4% 26.1%;
-  --ui-primary-foreground: 0 0% 100%;
-  --ui-secondary: 36 30% 95%;
-  --ui-secondary-foreground: 175.3 77.4% 26.1%;
-  --ui-muted: 36 20% 94%;
-  /* Contrast, measured not guessed:
-       6.45:1 on --background (was 4.41:1, which failed AA)
-       7.08:1 on cards. */
-  --ui-muted-foreground: 40 7% 33.7%;
-  /* Selected state. Tinted, not filled - so a chosen person reads as data and
-     a button reads as an action. They used to be the same solid blue. */
-  --ui-accent: 175 45% 94%;
-  --ui-accent-foreground: 175.3 77.4% 26.1%;
-  --ui-destructive: 0 73.7% 41.8%;
-  --ui-destructive-foreground: 0 0% 100%;
-  --ui-border: 36 20% 80%;
-  --ui-input: 36 20% 80%;
-  --ui-ring: 175.3 77.4% 26.1%;
-  --ui-radius: 0.625rem;
-  /* 5.02:1 on a card. */
-  --ui-good: 142.4 71.8% 29.2%;
-  /* 4.92:1 on a card. */
-  --ui-warn: 35.5 91.7% 32.9%;
+/* ------------------------------------------------------------------
+   Catppuccin - Latte (light) and Mocha (dark).
 
-  /* Tells the browser to draw its own furniture - the select popup, the
-     date picker, scrollbars, form autofill - in the light scheme. Without
-     this the native controls stay light even when the page does not. */
+   The same palette Monochrome ships, and one of the most widely used
+   community themes. Latte's ground is a soft grey-lavender (#e6e9ef) with
+   #eff1f5 cards; Mocha is a deep blue-black (#11111b) with #1e1e2e cards.
+
+   The brand stays teal - Latte's teal is #179299, Mocha's is #94e2d5 -
+   so the thing that was working is carried across both.
+   ------------------------------------------------------------------ */
+:root {
+  --ui-background: 220 22% 92%;
+  --ui-foreground: 233.8 16% 35.5%;
+  --ui-card: 220 23.1% 94.9%;
+  --ui-card-foreground: 233.8 16% 35.5%;
+  --ui-popover: 220 23.1% 94.9%;
+  --ui-popover-foreground: 233.8 16% 35.5%;
+  --ui-primary: 183.2 73.9% 34.5%;
+  --ui-primary-foreground: 0 0% 100%;
+  --ui-secondary: 222.9 15.9% 82.7%;
+  --ui-secondary-foreground: 183.2 73.9% 34.5%;
+  --ui-muted: 222.9 15.9% 82.7%;
+  --ui-muted-foreground: 232.8 10.4% 47.3%;
+  --ui-accent: 222.9 15.9% 82.7%;
+  --ui-accent-foreground: 183.2 73.9% 34.5%;
+  --ui-destructive: 347 86% 44%;
+  --ui-destructive-foreground: 0 0% 100%;
+  --ui-border: 225 13.6% 76.9%;
+  --ui-input: 225 13.6% 76.9%;
+  --ui-ring: 183.2 73.9% 34.5%;
+  --ui-radius: 0.875rem;
+  --ui-good: 110 58% 40%;
+  --ui-warn: 36 77% 49%;
+
   color-scheme: light;
 }
 
@@ -101,27 +96,27 @@
 .dark {
   color-scheme: dark;
 
-  --ui-background: 215 28% 7%;
-  --ui-foreground: 210 17% 93%;
-  --ui-card: 215 21% 11%;
-  --ui-card-foreground: 210 17% 93%;
-  --ui-popover: 215 21% 13%;
-  --ui-popover-foreground: 210 17% 93%;
-  --ui-primary: 170.6 76.9% 64.3%;
-  --ui-primary-foreground: 172.5 76.9% 10.2%;
-  --ui-secondary: 215 19% 15%;
-  --ui-secondary-foreground: 167.9 53.3% 67.3%;
-  --ui-muted: 215 19% 15%;
-  --ui-muted-foreground: 215 8% 58%;
-  --ui-accent: 215 19% 15%;
-  --ui-accent-foreground: 167.9 53.3% 67.3%;
-  --ui-destructive: 0 90.2% 75.9%;
+  --ui-background: 240 22.7% 8.6%;
+  --ui-foreground: 226.2 63.9% 88%;
+  --ui-card: 240 21.1% 14.9%;
+  --ui-card-foreground: 226.2 63.9% 88%;
+  --ui-popover: 240 21.1% 14.9%;
+  --ui-popover-foreground: 226.2 63.9% 88%;
+  --ui-primary: 170 57.4% 73.3%;
+  --ui-primary-foreground: 240 22.7% 8.6%;
+  --ui-secondary: 236.8 16.2% 22.9%;
+  --ui-secondary-foreground: 170 57.4% 73.3%;
+  --ui-muted: 236.8 16.2% 22.9%;
+  --ui-muted-foreground: 227.6 23.6% 71.8%;
+  --ui-accent: 236.8 16.2% 22.9%;
+  --ui-accent-foreground: 170 57.4% 73.3%;
+  --ui-destructive: 343 81% 75%;
   --ui-destructive-foreground: 0 60% 10%;
-  --ui-border: 215 14% 21%;
-  --ui-input: 215 14% 21%;
-  --ui-ring: 170.6 76.9% 64.3%;
-  --ui-good: 140.3 67.7% 62.4%;
-  --ui-warn: 42.1 89.1% 63.9%;
+  --ui-border: 234.3 13.2% 31.2%;
+  --ui-input: 234.3 13.2% 31.2%;
+  --ui-ring: 170 57.4% 73.3%;
+  --ui-good: 115 54% 76%;
+  --ui-warn: 41 85% 83%;
 }
 
 /* ------------------------------------------------------------------
@@ -133,9 +128,9 @@
    here are the base document styles and the two colours they reference.
    ------------------------------------------------------------------ */
 :root {
-  --bg: #f7f4ef;
-  --ink: #211c18;
-  --brand: #0f766e;
+  --bg: #e6e9ef;
+  --ink: #4c4f69;
+  --brand: #179299;
 
   /* Motion. One curve, used everywhere. easeOutExpo: fast out of the gate,
      long settle. Linear is banned for anything a person triggers - it reads as
@@ -148,9 +143,9 @@
 }
 
 .dark {
-  --bg: #0d1117;
-  --ink: #e6edf3;
-  --brand: #5eead4;
+  --bg: #11111b;
+  --ink: #cdd6f4;
+  --brand: #94e2d5;
 }
 
 html,
@@ -445,14 +440,52 @@ h2 {
    under them. An amount is never read through a blur.
    ------------------------------------------------------------------ */
 .chrome-glass {
+  /* No position here. Both surfaces are already positioned - the header is
+     sticky, the tab bar is fixed - and a `position: relative` in this file
+     comes after Tailwind's utilities, so it would override both and drop the
+     tab bar into normal flow at the top of the page. */
   background: hsl(var(--ui-card) / 0.72);
   backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
   -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
   /* The rim: a bright hairline on the top edge and a dim one on the bottom -
      the same lit-edge / far-edge pairing the Fresnel term gives. */
   box-shadow:
-    inset 0 1px 0 0 hsl(var(--ui-card-foreground) / 0.10),
-    inset 0 -1px 0 0 hsl(var(--ui-card-foreground) / 0.04);
+    inset 0 1px 0 0 hsl(var(--ui-card-foreground) / 0.20),
+    inset 0 -1px 0 0 hsl(var(--ui-card-foreground) / 0.07),
+    inset 0 0 0 1px hsl(var(--ui-card-foreground) / 0.06);
+}
+
+/* The sheen: a soft radial highlight at the top-left, the way light sits on a
+   curved glass surface. Sits over the fill, under the content. */
+.chrome-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 70% at 25% 0%,
+    hsl(var(--ui-card-foreground) / 0.10),
+    transparent 55%
+  );
+}
+
+/* ------------------------------------------------------------------
+   Refraction - Chromium only.
+
+   GlassRefraction sets data-refraction on <html> only after it has confirmed
+   the engine and written the displacement map. Every other browser keeps the
+   frosted rule above, untouched.
+
+   The blur here is deliberately small: at a large radius the backdrop is
+   already smooth and the displacement has nothing sharp left to bend.
+   ------------------------------------------------------------------ */
+[data-refraction] #app-header {
+  backdrop-filter: url(#lg-refract-header) blur(2px) saturate(180%);
+}
+
+[data-refraction] #tab-bar {
+  backdrop-filter: url(#lg-refract-tabbar) blur(2px) saturate(180%);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -464,9 +497,106 @@ h2 {
 /* The tab lens - what moves under your finger. iOS 26 has a glass droplet that
    tracks the drag; this is the same idea in CSS: a translucent pill with a lit
    rim, sitting on the glass bar. */
+/* The lens is glass, not a colour. A faint white tint, a lit rim, a hairline
+   edge - the way the selected pill reads in the iOS 26 tab bar. No brand
+   colour: the active tab is marked by the glass, and its label is the plain
+   foreground. */
 .tab-lens {
-  background: hsl(var(--ui-accent) / 0.92);
+  background: hsl(var(--ui-card-foreground) / 0.07);
+  border: 1px solid hsl(var(--ui-card-foreground) / 0.14);
   box-shadow:
-    inset 0 1px 0 0 hsl(var(--ui-accent-foreground) / 0.16),
+    inset 0 1px 0 0 hsl(var(--ui-card-foreground) / 0.18),
+    inset 0 -1px 0 0 hsl(var(--ui-card-foreground) / 0.06),
     0 1px 6px hsl(var(--ui-foreground) / 0.08);
+  backdrop-filter: blur(6px) saturate(160%);
+  -webkit-backdrop-filter: blur(6px) saturate(160%);
+}
+
+
+/* Page transition. template.tsx re-mounts on every route change, so this
+   replays on each navigation. Short on purpose - a long fade is a wait. */
+@keyframes page-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-fade {
+  /* `backwards`, not `both`. With `both` the animation stays in effect after it
+     ends - and an in-effect transform animation creates a stacking context,
+     which trapped the sheet's z-50 inside the page so the header and tab bar
+     painted over it. `backwards` holds only the start state during the delay. */
+  animation: page-fade var(--dur-2) var(--ease) backwards;
+}
+
+/* The hamburger menu. Grows out of the corner the button is in, so it reads
+   as coming from the button rather than fading in over the page. */
+@keyframes menu-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.menu-pop {
+  transform-origin: top right;
+  /* backwards, not both - same reason as page-fade: a filled transform
+     animation keeps a stacking context alive after it ends. */
+  animation: menu-pop var(--dur-2) var(--ease) backwards;
+}
+
+/* The menu panel. It sits over page content - a "Log a tiffin" button showed
+   through the chrome-glass version, which is blur(2px) under refraction. A
+   menu has to be readable, so it is nearly opaque and blurred harder; the
+   glass read comes from the rim and the blur, not from letting text through. */
+.menu-glass {
+  background: hsl(var(--ui-card) / 0.94);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+/* ------------------------------------------------------------------
+   Skeleton shimmer.
+
+   A light band sweeps across the placeholder instead of the block pulsing in
+   opacity. The pulse read as a flicker; the sweep reads as "loading".
+
+   The band is a ::after on the block, translated from -100% to 100%, so it
+   needs the block to be relative and to clip its overflow.
+   ------------------------------------------------------------------ */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: hsl(var(--ui-muted));
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(var(--ui-card-foreground) / 0.10),
+    transparent
+  );
+  animation: skeleton-shimmer 1.6s var(--ease) infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
 }

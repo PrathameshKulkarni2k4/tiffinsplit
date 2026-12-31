@@ -96,7 +96,7 @@ export default function DateField({
         }}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="flex min-h-[46px] w-full cursor-pointer items-center gap-2 rounded-md border border-input bg-card px-3 text-left text-base font-medium shadow-card transition-colors hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
+        className="flex min-h-[46px] w-full cursor-pointer items-center gap-2 rounded-xl border border-input bg-card px-3 text-left text-base font-medium shadow-card transition-colors hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
       >
         <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         {prettyDate(value)}
@@ -115,7 +115,7 @@ export default function DateField({
             type="button"
             onClick={() => setView((v) => shiftMonth(v, -1))}
             aria-label="Previous month"
-            className="grid h-11 w-11 cursor-pointer place-items-center rounded-lg border border-input bg-card transition-colors hover:bg-accent"
+            className="grid h-11 w-11 cursor-pointer place-items-center rounded-xl border border-input bg-card transition-colors hover:bg-accent"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -126,7 +126,7 @@ export default function DateField({
             type="button"
             onClick={() => setView((v) => shiftMonth(v, 1))}
             aria-label="Next month"
-            className="grid h-11 w-11 cursor-pointer place-items-center rounded-lg border border-input bg-card transition-colors hover:bg-accent"
+            className="grid h-11 w-11 cursor-pointer place-items-center rounded-xl border border-input bg-card transition-colors hover:bg-accent"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -152,7 +152,7 @@ export default function DateField({
                 onClick={() => pick(iso(vy, vm - 1, day))}
                 aria-current={iso(vy, vm - 1, day) === today ? "date" : undefined}
                 className={cn(
-                  "fig grid h-11 cursor-pointer place-items-center rounded-lg text-[0.9rem] font-medium transition-colors",
+                  "fig grid h-11 cursor-pointer place-items-center rounded-xl text-[0.9rem] font-medium transition-colors",
                   iso(vy, vm - 1, day) === value
                     ? "bg-primary font-semibold text-primary-foreground"
                     : "hover:bg-accent hover:text-accent-foreground",
@@ -173,14 +173,14 @@ export default function DateField({
           <button
             type="button"
             onClick={() => pick(today)}
-            className="min-h-[44px] flex-1 cursor-pointer rounded-lg border border-input bg-card text-sm font-medium transition-colors hover:bg-accent"
+            className="min-h-[44px] flex-1 cursor-pointer rounded-xl border border-input bg-card text-sm font-medium transition-colors hover:bg-accent"
           >
             Today
           </button>
           <button
             type="button"
             onClick={() => pick(yesterdayISO())}
-            className="min-h-[44px] flex-1 cursor-pointer rounded-lg border border-input bg-card text-sm font-medium transition-colors hover:bg-accent"
+            className="min-h-[44px] flex-1 cursor-pointer rounded-xl border border-input bg-card text-sm font-medium transition-colors hover:bg-accent"
           >
             Yesterday
           </button>

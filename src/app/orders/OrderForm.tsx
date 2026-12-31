@@ -17,7 +17,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 // screens and relax to the tighter desktop sizing above the 721px breakpoint.
 const FIELD = "min-h-[46px] text-base md:min-h-0";
 const SELECT =
-  "mt-1.5 flex min-h-[46px] w-full rounded-md border border-input bg-card px-3 text-base shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-0";
+  "mt-1.5 flex min-h-[46px] w-full rounded-xl border border-input bg-card px-3 text-base shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-0";
 
 export default function OrderForm({
   messes,
@@ -158,7 +158,7 @@ export default function OrderForm({
           />
         </Label>
 
-        <fieldset className="mb-3 rounded-lg border px-3.5 py-2.5 max-md:border-0 max-md:p-0">
+        <fieldset className="mb-3 rounded-xl border px-3.5 py-2.5 max-md:border-0 max-md:p-0">
           <legend className="px-1.5 font-semibold max-md:px-0 max-md:pb-1.5">Who shared it?</legend>
           {members.map((m) => (
             <div

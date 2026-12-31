@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -32,6 +33,13 @@ export default function Sheet({
 }) {
   const panel = React.useRef<HTMLDivElement>(null);
 
+  // The sheet is portalled to <body>. Rendered in place it sat inside the
+  // page's stacking context, so its z-50 could not beat the header (z-10) and
+  // the tab bar (z-20) - they painted over it: the tab bar covered the date
+  // sheet, the header covered the month sheet.
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+
   React.useEffect(() => {
     if (!open) return;
 
@@ -52,9 +60,9 @@ export default function Sheet({
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
       {/* A warm scrim rather than pure black, so it belongs to the palette in
           both themes instead of reading as a grey wash. */}
@@ -85,7 +93,7 @@ export default function Sheet({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="-mr-1 grid h-9 w-9 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            className="-mr-1 grid h-9 w-9 cursor-pointer place-items-center rounded-xl border-0 bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -93,5 +101,5 @@ export default function Sheet({
         {children}
       </div>
     </div>
-  );
+  , document.body);
 }

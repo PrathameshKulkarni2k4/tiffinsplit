@@ -14,6 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import PageHeader from "@/components/PageHeader";
 
 type SearchParams = { month?: string };
 
@@ -43,15 +44,12 @@ export default async function PersonBillPage({
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1>{names[person.id]}</h1>
-          <p className="text-muted-foreground">
-            {prettyMonth(month)} · what they owe, order by order
-          </p>
-        </div>
+      <PageHeader
+        title={names[person.id]}
+        subtitle={`${prettyMonth(month)} · what they owe, order by order`}
+      >
         <MonthPicker month={month} />
-      </div>
+      </PageHeader>
 
       <Card className="mb-[18px] flex flex-wrap items-center justify-between gap-3 px-5 py-[18px]">
         <strong>Total this month</strong>

@@ -4,8 +4,8 @@ import { PageHeaderSkeleton, TableSkeleton, CardListSkeleton } from "@/component
 export default function Loading() {
   return (
     <>
-      <PageHeaderSkeleton />
-      <div className="mb-5 h-11 w-full rounded-md bg-muted sm:max-w-[320px]" />
+      <PageHeaderSkeleton controls={2} />
+      <div className="mb-5 h-11 w-full rounded-xl bg-muted sm:max-w-[320px]" />
       <div className="hidden md:block">
         <TableSkeleton rows={7} cols={5} />
       </div>

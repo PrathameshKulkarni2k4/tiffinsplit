@@ -16,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import PageHeader from "@/components/PageHeader";
 
 type SearchParams = { month?: string };
 
@@ -63,15 +64,12 @@ export default async function MessTiffinsPage({
         Messes owed
       </Link>
 
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1>{mess.name}</h1>
-          <p className="text-muted-foreground">
-            {prettyMonth(month)} · tiffins ordered, day by day
-          </p>
-        </div>
+      <PageHeader
+        title={mess.name}
+        subtitle={`${prettyMonth(month)} · tiffins ordered, day by day`}
+      >
         <MonthPicker month={month} />
-      </div>
+      </PageHeader>
 
       {days.length === 0 ? (
         <EmptyState

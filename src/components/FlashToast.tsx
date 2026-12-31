@@ -4,7 +4,7 @@ import * as React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { useToast } from "@/components/ui/toast";
-import { undoBatch } from "@/app/orders/actions";
+import { undoBatch, restoreOrder } from "@/app/orders/actions";
 
 /**
  * Turns the flash messages in the URL into toasts.
@@ -42,7 +42,9 @@ export default function FlashToast() {
         action: batch ? <UndoButton batch={batch} /> : undefined,
       });
     }
-    if (deleted) push("Order deleted.", { variant: "info" });
+    if (deleted) {
+      push("Order deleted.", { variant: "info", action: <RestoreButton /> });
+    }
     if (undone) push("Undone.", { variant: "info" });
     if (error === "auth") {
       push("Could not sign you in. Please try again.", { variant: "error" });
@@ -60,13 +62,26 @@ export default function FlashToast() {
 }
 
 /** Undo lives inside the toast, so the escape hatch travels with the message. */
+function RestoreButton() {
+  return (
+    <form action={restoreOrder}>
+      <button
+        type="submit"
+        className="cursor-pointer rounded-xl border border-input bg-card px-2.5 py-1.5 text-[0.8rem] font-semibold transition-colors hover:bg-accent hover:text-accent-foreground"
+      >
+        Undo
+      </button>
+    </form>
+  );
+}
+
 function UndoButton({ batch }: { batch: string }) {
   return (
     <form action={undoBatch}>
       <input type="hidden" name="batch" value={batch} />
       <button
         type="submit"
-        className="cursor-pointer rounded-lg border border-input bg-card px-2.5 py-1.5 text-[0.8rem] font-semibold transition-colors hover:bg-accent hover:text-accent-foreground"
+        className="cursor-pointer rounded-xl border border-input bg-card px-2.5 py-1.5 text-[0.8rem] font-semibold transition-colors hover:bg-accent hover:text-accent-foreground"
       >
         Undo
       </button>

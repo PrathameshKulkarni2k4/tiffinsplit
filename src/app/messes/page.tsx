@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Store } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
+import PageHeader from "@/components/PageHeader";
 
 const FIELD = "min-h-[46px] text-base md:min-h-0";
 
@@ -17,10 +18,10 @@ export default async function MessesPage() {
 
   return (
     <>
-      <h1>Messes</h1>
-      <p className="mb-5 text-muted-foreground">
-        Add messes and set their full and half tiffin prices.
-      </p>
+      <PageHeader
+        title="Messes"
+        subtitle="Add messes and set their full and half tiffin prices."
+      />
 
       <p className="mb-5 text-sm text-muted-foreground">
         Changing a price only affects <strong>future</strong> orders. Orders already logged keep the

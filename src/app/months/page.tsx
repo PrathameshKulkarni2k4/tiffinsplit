@@ -10,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata = { title: "Month by month" };
 
@@ -19,14 +20,15 @@ export const metadata = { title: "Month by month" };
  * gets its own, and the landing screen links to it.
  */
 export default async function MonthsPage() {
-  const summary = await getMonthsSummary(12);
+  // Only months with orders - eight rows of zeros is not information.
+  const summary = (await getMonthsSummary(12)).filter((m) => m.orders > 0);
 
   return (
     <>
-      <h1>Month by month</h1>
-      <p className="mb-5 text-muted-foreground">
-        Orders and the group total for the last twelve months.
-      </p>
+      <PageHeader
+        title="Month by month"
+        subtitle="Orders and the group total for the last twelve months."
+      />
 
       <Card className="overflow-hidden md:overflow-clip">
         <Table>

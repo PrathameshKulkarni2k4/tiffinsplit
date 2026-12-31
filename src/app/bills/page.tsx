@@ -16,6 +16,7 @@ import {
   TableCell,
   TableRow,
 } from "@/components/ui/table";
+import PageHeader from "@/components/PageHeader";
 
 type SearchParams = { month?: string };
 
@@ -48,13 +49,9 @@ export default async function BillsPage({ searchParams }: { searchParams?: Searc
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1>Bills</h1>
-          <p className="text-muted-foreground">What each person owes</p>
-        </div>
+      <PageHeader title="Bills" subtitle="What each person owes">
         <MonthPicker month={month} />
-      </div>
+      </PageHeader>
 
       {orders.length > 0 && (
         <div className="mb-5">
