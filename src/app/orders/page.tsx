@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ReceiptText, Search, SearchX } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
-import { getMonthOrders, getMembers, nameMap, currentMonthLabel } from "@/lib/data";
+import { getMonthOrders, getMembers, nameMap } from "@/lib/data";
+import { resolveMonthFromRequest } from "@/lib/month-server";
 import { money, prettyDate, prettyMonth } from "@/lib/format";
 import MonthPicker from "@/components/MonthPicker";
 import ConfirmButton from "@/components/ConfirmButton";
@@ -37,7 +38,9 @@ function Portion({ order }: { order: { tiffin_type: string; full_qty: number | n
 }
 
 export default async function OrdersPage({ searchParams }: { searchParams?: SearchParams }) {
-  const month = typeof searchParams?.month === "string" ? searchParams.month : currentMonthLabel();
+  const month = resolveMonthFromRequest(
+    typeof searchParams?.month === "string" ? searchParams.month : undefined,
+  );
 
   const user = await getSessionUser();
   const [orders, members] = await Promise.all([getMonthOrders(month), getMembers()]);

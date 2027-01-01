@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 import Sheet from "@/components/ui/sheet";
+import { MONTH_COOKIE } from "@/lib/month";
 import { cn } from "@/lib/utils";
 
 const MONTHS = [
@@ -62,6 +63,9 @@ export default function MonthPicker({
   function choose(value: string) {
     setOpen(false);
     trigger.current?.focus();
+    // Remember the pick so it sticks on the tabs whose URL has no ?month.
+    // Written before the navigation so the next page already sees it.
+    document.cookie = `${MONTH_COOKIE}=${value}; path=/; max-age=${60 * 60 * 24 * 30}; samesite=lax`;
     router.push(`${pathname}?month=${value}`);
   }
 

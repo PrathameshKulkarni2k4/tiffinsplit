@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, ReceiptText } from "lucide-react";
-import { getMonthOrders, getMesses, getMembers, nameMap, currentMonthLabel } from "@/lib/data";
+import { getMonthOrders, getMesses, getMembers, nameMap } from "@/lib/data";
+import { resolveMonthFromRequest } from "@/lib/month-server";
 import { tiffinCounts } from "@/lib/aggregate";
 import { portionLabel, portionVariant } from "@/lib/portion";
 import { money, prettyMonth } from "@/lib/format";
@@ -29,7 +30,9 @@ export default async function MessTiffinsPage({
   params: { messId: string };
   searchParams?: SearchParams;
 }) {
-  const month = typeof searchParams?.month === "string" ? searchParams.month : currentMonthLabel();
+  const month = resolveMonthFromRequest(
+    typeof searchParams?.month === "string" ? searchParams.month : undefined,
+  );
   const [orders, messes, members] = await Promise.all([
     getMonthOrders(month),
     getMesses(false),

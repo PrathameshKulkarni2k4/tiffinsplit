@@ -14,6 +14,27 @@ export function currentMonthLabel() {
   return todayISO().slice(0, 7);
 }
 
+/**
+ * The cookie that remembers the month the user last picked, so it sticks when
+ * they move to a tab whose URL does not carry ?month.
+ */
+export const MONTH_COOKIE = "ts-month";
+
+/**
+ * Which month a screen should show.
+ *
+ * Order: the URL's ?month, then the remembered cookie, then the current month.
+ * Both inputs are user input - the URL can be typed, the cookie can be edited -
+ * so each one is validated on its own and an invalid value falls through to the
+ * next source instead of throwing. Pure and free of Next imports so it can be
+ * tested without a server.
+ */
+export function resolveMonth(urlMonth?: string | null, cookieMonth?: string | null): string {
+  if (urlMonth && MONTH_RE.test(urlMonth)) return urlMonth;
+  if (cookieMonth && MONTH_RE.test(cookieMonth)) return cookieMonth;
+  return currentMonthLabel();
+}
+
 /** Returns the ISO date range (first and last day) for a "YYYY-MM" month. */
 export function monthRange(month?: string) {
   // `month` comes from the URL, so it is user input. Anything that is not

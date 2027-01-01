@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { currentMonthLabel, monthRange } from "@/lib/month";
+import { MONTH_COOKIE, currentMonthLabel, monthRange, resolveMonth } from "@/lib/month";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -42,6 +42,44 @@ describe("monthRange", () => {
 
   it("with no argument, uses the current month", () => {
     expect(monthRange().label).toBe(currentMonthLabel());
+  });
+});
+
+describe("resolveMonth", () => {
+  it("lets the URL win over the cookie", () => {
+    expect(resolveMonth("2026-10", "2026-08")).toBe("2026-10");
+  });
+
+  it("falls through to the cookie when the URL has no month", () => {
+    expect(resolveMonth(undefined, "2026-08")).toBe("2026-08");
+    expect(resolveMonth(null, "2026-08")).toBe("2026-08");
+    expect(resolveMonth("", "2026-08")).toBe("2026-08");
+  });
+
+  it("rejects an invalid URL month and uses the cookie instead", () => {
+    // ?month is user input: a typed link must not beat a good cookie, and
+    // must never throw.
+    expect(resolveMonth("abc", "2026-08")).toBe("2026-08");
+    expect(resolveMonth("2026-13", "2026-08")).toBe("2026-08");
+    expect(resolveMonth("2026-1", "2026-08")).toBe("2026-08");
+  });
+
+  it("ignores an invalid cookie and falls back to the current month", () => {
+    // The cookie is user input too - editable in devtools.
+    expect(resolveMonth(undefined, "abc")).toBe(currentMonthLabel());
+    expect(resolveMonth(undefined, "2026-13")).toBe(currentMonthLabel());
+    expect(resolveMonth("nope", "nope")).toBe(currentMonthLabel());
+  });
+
+  it("uses the current month when neither is given", () => {
+    expect(resolveMonth()).toBe(currentMonthLabel());
+    expect(resolveMonth(undefined, undefined)).toBe(currentMonthLabel());
+    expect(resolveMonth(null, null)).toBe(currentMonthLabel());
+    expect(resolveMonth("", "")).toBe(currentMonthLabel());
+  });
+
+  it("returns the same month the cookie name is exported as", () => {
+    expect(MONTH_COOKIE).toBe("ts-month");
   });
 });
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ReceiptText } from "lucide-react";
-import { getMonthOrders, getMembers, getMesses, nameMap, currentMonthLabel } from "@/lib/data";
+import { getMonthOrders, getMembers, getMesses, nameMap } from "@/lib/data";
+import { resolveMonthFromRequest } from "@/lib/month-server";
 import { perPerson, grandTotal } from "@/lib/aggregate";
 import { money, prettyMonth } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -23,7 +24,9 @@ type SearchParams = { month?: string };
 export const metadata = { title: "Bills" };
 
 export default async function BillsPage({ searchParams }: { searchParams?: SearchParams }) {
-  const month = typeof searchParams?.month === "string" ? searchParams.month : currentMonthLabel();
+  const month = resolveMonthFromRequest(
+    typeof searchParams?.month === "string" ? searchParams.month : undefined,
+  );
   const [orders, members, messes] = await Promise.all([
     getMonthOrders(month),
     getMembers(),
