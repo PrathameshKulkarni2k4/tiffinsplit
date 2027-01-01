@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getSessionUser } from "@/lib/auth";
-import { getMonthOrders, currentMonthLabel } from "@/lib/data";
+import { getMonthOrders } from "@/lib/data";
+import { resolveMonthFromRequest } from "@/lib/month-server";
 import { perPerson, grandTotal } from "@/lib/aggregate";
 import { money, prettyMonth } from "@/lib/format";
 import MonthPicker from "@/components/MonthPicker";
@@ -22,7 +23,9 @@ export const metadata = { title: "Dashboard" };
 
 export default async function DashboardPage({ searchParams }: { searchParams?: SearchParams }) {
   const user = await getSessionUser();
-  const month = typeof searchParams?.month === "string" ? searchParams.month : currentMonthLabel();
+  const month = resolveMonthFromRequest(
+    typeof searchParams?.month === "string" ? searchParams.month : undefined,
+  );
 
   const orders = await getMonthOrders(month);
   const dues = perPerson(orders);

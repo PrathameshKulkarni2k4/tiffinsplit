@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getMonthOrders, getMembers, nameMap, currentMonthLabel } from "@/lib/data";
+import { getMonthOrders, getMembers, nameMap } from "@/lib/data";
+import { resolveMonthFromRequest } from "@/lib/month-server";
 import { money, prettyDate, prettyMonth } from "@/lib/format";
 import { portionLabel, portionVariant } from "@/lib/portion";
 import MonthPicker from "@/components/MonthPicker";
@@ -27,7 +28,9 @@ export default async function PersonBillPage({
   params: { userId: string };
   searchParams?: SearchParams;
 }) {
-  const month = typeof searchParams?.month === "string" ? searchParams.month : currentMonthLabel();
+  const month = resolveMonthFromRequest(
+    typeof searchParams?.month === "string" ? searchParams.month : undefined,
+  );
   const [orders, members] = await Promise.all([getMonthOrders(month), getMembers()]);
   const names = nameMap(members);
   const person = members.find((m) => m.id === params.userId);

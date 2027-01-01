@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ReceiptText } from "lucide-react";
-import { getMonthOrders, getMesses, currentMonthLabel } from "@/lib/data";
+import { getMonthOrders, getMesses } from "@/lib/data";
+import { resolveMonthFromRequest } from "@/lib/month-server";
 import { perMess, grandTotal } from "@/lib/aggregate";
 import { money, prettyMonth } from "@/lib/format";
 import MonthPicker from "@/components/MonthPicker";
@@ -23,7 +24,9 @@ type SearchParams = { month?: string };
 export const metadata = { title: "Messes owed" };
 
 export default async function VendorsPage({ searchParams }: { searchParams?: SearchParams }) {
-  const month = typeof searchParams?.month === "string" ? searchParams.month : currentMonthLabel();
+  const month = resolveMonthFromRequest(
+    typeof searchParams?.month === "string" ? searchParams.month : undefined,
+  );
   const [orders, messes] = await Promise.all([getMonthOrders(month), getMesses(false)]);
 
   const totals = perMess(orders);
